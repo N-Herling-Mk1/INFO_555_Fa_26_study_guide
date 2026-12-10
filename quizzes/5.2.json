@@ -1,0 +1,32 @@
+{
+  "id": "5.2", "title": "Pre-trained Language Models", "module": 5, "module_title": "Large Language Models",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 5.2 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "5.2-01", "type": "mc", "section": "5.2", "q": "Training a sentiment model on product reviews and adapting it to movie reviews is:",
+     "options": ["Cross-lingual learning", "Domain adaptation", "Multi-task learning", "Distillation"], "answer": 1,
+     "explain": "Same task, different domain. Cross-lingual = same task, different language; multi-task = tasks learned jointly; sequential = tasks learned one after another."},
+    {"id": "5.2-02", "type": "multi", "section": "5.2", "q": "Steps of sequential transfer learning:",
+     "options": ["Choose a data-rich source task", "Pre-train a model on it", "Reuse the learned weights as the starting point for the target task", "Fine-tune on the target task"], "answer": [0, 1, 2, 3],
+     "explain": "If the source task uses unlabeled data (language modeling), the pre-training corpus can be huge."},
+    {"id": "5.2-03", "type": "tf", "section": "5.2", "q": "Contextual embeddings give \"bat\" different vectors in \"the bat flew into the cave\" and \"he swung the bat\".", "answer": true,
+     "explain": "Static embeddings (word2vec, GloVe) give one vector per word; contextual models compute it from the sentence."},
+    {"id": "5.2-04", "type": "mc", "section": "5.2", "q": "ELMo builds contextual embeddings from:",
+     "options": ["A Transformer encoder with MLM", "Forward and backward RNN language models whose representations are concatenated", "A machine-translation encoder", "TF-IDF"], "answer": 1,
+     "explain": "CoVe used an MT encoder; ELMo/TagLM use bidirectional RNN LMs."},
+    {"id": "5.2-05", "type": "mc", "section": "5.2", "q": "GPT (the original) is:",
+     "options": ["A Transformer encoder trained with MLM", "An autoregressive LM built from Transformer decoder blocks", "An RNN", "A seq2seq model"], "answer": 1,
+     "explain": "12 decoder blocks; for fine-tuning, a task-specific linear+softmax reads the hidden state of the final extract token."},
+    {"id": "5.2-06", "type": "multi", "section": "5.2", "q": "BERT's pre-training objectives:",
+     "options": ["Masked language modeling", "Next sentence prediction", "Next-token prediction left to right", "Machine translation"], "answer": [0, 1],
+     "explain": "MLM plus a binary task on whether sentence B follows sentence A (50/50 real vs random)."},
+    {"id": "5.2-07", "type": "calc", "section": "5.2", "q": "BERT selects 15% of tokens for prediction; of those, 80% become [MASK], 10% a random token, 10% unchanged. In a 200-token input, how many tokens are expected to be replaced with [MASK]?", "answer": 24, "tol": 0.001,
+     "explain": "$200 \\times 0.15 = 30$ selected; $30 \\times 0.8 = 24$ get [MASK]. The random/unchanged cases reduce the mismatch with fine-tuning, where [MASK] never appears."},
+    {"id": "5.2-08", "type": "fill", "section": "5.2", "q": "For BERT sentence classification, the final hidden state of the special ____ token is fed to the classifier.", "answer": ["[CLS]", "CLS"],
+     "explain": "[SEP] separates the two segments; input embeddings = token + segment + position embeddings."},
+    {"id": "5.2-09", "type": "mc", "section": "5.2", "q": "For reading comprehension with BERT, the input [CLS] question [SEP] context is used and:",
+     "options": ["[CLS] predicts the answer string", "Each context token's final state feeds start-span and end-span classifiers", "The decoder generates the answer", "NSP picks the answer"], "answer": 1,
+     "explain": "Two softmaxes over token positions give the start and end of the span."},
+    {"id": "5.2-10", "type": "tf", "section": "5.2", "q": "LLMs are essentially much larger pre-trained (usually autoregressive) language models, and some abilities only emerge at sufficient scale of parameters and data.", "answer": true,
+     "explain": "Same basic architecture and pre-training, massively scaled (e.g. GPT 117M -> GPT-3 175B)."}
+  ]
+}

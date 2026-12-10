@@ -1,0 +1,31 @@
+{
+  "id": "0", "title": "Introduction to NLP", "module": 0, "module_title": "Introduction",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the course introduction topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "0-01", "type": "tf", "section": "0", "q": "NLP draws on three fields at once: linguistics, computer science and AI.", "answer": true,
+     "explain": "NLP combines knowledge of language (linguistics) with algorithms (computer science) and learning systems (AI) so computers can analyze, understand and generate human language."},
+    {"id": "0-02", "type": "mc", "section": "0", "q": "In \"The managers asked the interns to update the laptops because they were outdated\", resolving what \"they\" refers to mainly requires:",
+     "options": ["Tokenization", "Common-sense knowledge about which noun can be outdated", "Stemming", "Sentence segmentation"], "answer": 1,
+     "explain": "The pronoun is ambiguous grammatically; only world knowledge (laptops, not people, are 'outdated') resolves it. Ambiguity and reliance on common knowledge are core reasons language is hard for machines."},
+    {"id": "0-03", "type": "tf", "section": "0", "q": "In supervised machine learning, the model learns from pairs of inputs and desired outputs that were labeled by humans.", "answer": true,
+     "explain": "'Supervised' refers to the human-provided labels that tell the model the correct output for each training input."},
+    {"id": "0-04", "type": "mc", "section": "0", "q": "Which statement about deep learning is correct?",
+     "options": ["It is unrelated to machine learning", "It is a subfield of machine learning that uses multi-layer neural networks", "It only works without labeled data", "It is a type of rule-based NLP"], "answer": 1,
+     "explain": "Deep learning is a subfield of machine learning whose models are multi-layer neural networks; machine learning in turn is part of AI."},
+    {"id": "0-05", "type": "fill", "section": "0", "q": "At prediction time, a trained model receives ____ text and produces labels for it.", "answer": ["unlabeled", "unlabelled", "new unlabeled", "unseen"],
+     "explain": "Training uses labeled text; prediction applies the trained model to unlabeled text."},
+    {"id": "0-06", "type": "multi", "section": "0", "q": "Which are typical steps of an NLP workflow?",
+     "options": ["Data acquisition", "Annotation", "Pre-processing / feature extraction", "Modeling and evaluation", "Deployment"], "answer": [0, 1, 2, 3, 4],
+     "explain": "A typical pipeline goes from acquiring and annotating data, through cleaning, pre-processing and feature engineering, to modeling, evaluation and deployment."},
+    {"id": "0-07", "type": "tf", "section": "0", "q": "Most current generative-AI applications are built on large language models, which are a product of NLP research.", "answer": true,
+     "explain": "LLMs process and generate text, so most GenAI use cases are, at their core, NLP."},
+    {"id": "0-08", "type": "short", "section": "0", "q": "Name two properties of human language that make it hard for computers to process.",
+     "model": "Language is ambiguous (one form, several meanings), it omits information the reader must infer, and its meaning depends on context and on common-sense knowledge.",
+     "keywords": ["ambiguity", "omission", "context", "common knowledge"], "explain": "Any two of ambiguity, omission, context dependence and reliance on world knowledge."},
+    {"id": "0-09", "type": "mc", "section": "0", "q": "Which use case is NOT primarily an NLP problem?",
+     "options": ["Summarizing medical records", "A customer-service chatbot", "Recommending articles from their text", "Detecting edges in a photograph"], "answer": 3,
+     "explain": "Edge detection is a computer-vision task; the others process text."},
+    {"id": "0-10", "type": "fill", "section": "0", "q": "Turning raw text into numeric inputs that a model can learn from is called feature ____.", "answer": ["extraction", "engineering"],
+     "explain": "Feature extraction (or feature engineering) converts text into representations a learning algorithm can use."}
+  ]
+}

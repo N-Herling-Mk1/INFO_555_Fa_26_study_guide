@@ -1,0 +1,175 @@
+{
+ "id": "hf_ch9",
+ "title": "HF course ch. 9: Building and sharing demos",
+ "module": 5,
+ "module_title": "Large Language Models",
+ "group": "External practice - Hugging Face course quizzes (Apache-2.0, not INFO 555 material)",
+ "origin": "external",
+ "license": "Apache-2.0",
+ "source": "EXTERNAL - Hugging Face course quiz, chapter 9 (github.com/huggingface/course). Not INFO 555 material.",
+ "questions": [
+  {
+   "id": "hf9-01",
+   "section": "HF ch9",
+   "q": "What can you use Gradio to do?",
+   "options": [
+    "Create a demo for your machine learning model",
+    "Share your machine learning model with others",
+    "Debug your model",
+    "Train your model"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "With a few lines of python code you can generate a demo for your ML model using our library of pre-built components. Using the share=True parameter in the launch method, you can generate a share link to send to anyone. One advantage of a gradio demo is being able to test your model with real data which you can change and observe the model's predictions change in real time, helping you debug your model."
+  },
+  {
+   "id": "hf9-02",
+   "section": "HF ch9",
+   "q": "Gradio ONLY works with PyTorch models",
+   "options": [
+    "True",
+    "False"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Gradio is model agnostic, meaning you can create a demo for any type of machine learning model."
+  },
+  {
+   "id": "hf9-03",
+   "section": "HF ch9",
+   "q": "Where can you launch a Gradio demo from?",
+   "options": [
+    "Standard python IDEs",
+    "Google Colab notebooks",
+    "Jupyter notebooks"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Gradio works great with your favorite IDE. You can create and launch a demo within your Google colab notebook. Good choice - You can create and launch a demo within your Jupyter notebook."
+  },
+  {
+   "id": "hf9-04",
+   "section": "HF ch9",
+   "q": "Gradio is designed primarily for NLP models",
+   "options": [
+    "True",
+    "False"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Gradio supplies developers with a library of pre-built components for pretty much all data types."
+  },
+  {
+   "id": "hf9-05",
+   "section": "HF ch9",
+   "q": "Which of the following features are supported by Gradio?",
+   "options": [
+    "Multiple inputs and outputs",
+    "State for data persistance",
+    "Username and passwords authentication",
+    "Automatic analytics for who uses your gradio demo",
+    "Loading a model from Hugging Face's model hub or Hugging Face Spaces"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "explain": "Multiple inputs and outputs is possible with gradio. All you need to do is pass in a list of inputs and outputs to their corresponding parameters Gradio is capable of adding state to your interface. Pass in a list of username/password tuples to the launch method to add authentication. Absolutely - load any Hugging Face model using the gr.Interface.load() method"
+  },
+  {
+   "id": "hf9-06",
+   "section": "HF ch9",
+   "q": "Which of the following are valid ways of loading a Hugging Face model from Hub or Spaces?",
+   "options": [
+    "gr.Interface.load('huggingface/{user}/{model_name}')",
+    "gr.Interface.load('model/{user}/{model_name}')",
+    "gr.Interface.load('demos/{user}/{model_name}')",
+    "gr.Interface.load('spaces/{user}/{model_name}')"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "explain": "This is a valid method of loading a Hugging Face model from the Hub This is a valid method of loading a Hugging Face model from the Hub This is a valid method of loading a Hugging Face model from Spaces"
+  },
+  {
+   "id": "hf9-07",
+   "section": "HF ch9",
+   "q": "Select all the steps necessary for adding state to your Gradio interface",
+   "options": [
+    "Pass in an extra parameter into your prediction function, which represents the state of the interface.",
+    "At the end of the prediction function, return the updated value of the state as an extra return value.",
+    "Add the state input and state output components when creating your Interface"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "An extra parameter storing history or state of your interface is necessary. This history or state value needs to be returned by your function. Gradio provides a state input and output component to persist data."
+  },
+  {
+   "id": "hf9-08",
+   "section": "HF ch9",
+   "q": "Which of the following are components included in the Gradio library?",
+   "options": [
+    "Textbox.",
+    "Graph.",
+    "Image.",
+    "Audio."
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "explain": "Yes, you can create textboxes with the Textbox component. Yes, you can create an image upload widget with the Image component. Yes, you can create an audio upload widget with the Audio component."
+  },
+  {
+   "id": "hf9-09",
+   "section": "HF ch9",
+   "q": "What does Gradio `Blocks` allow you to do?",
+   "options": [
+    "Combine multiple demos into one web app",
+    "Assign event triggers such as clicked/changed/etc to `Blocks` components",
+    "Automatically determine which `Blocks` component should be interactive vs. static",
+    "Create multi-step demos; meaning allowing you to reuse the output of one component as the input to the next"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "You can use the `with gradio.Tabs():` to add tabs for multiple demos When you assign an event, you pass in three parameters: fn: the function that should be called, inputs: the (list) of input component(s), and outputs: the (list) of output components that should be called. Based on the event triggers you define, `Blocks` automatically figures out whether a component should accept user input or not. You can use a component for the input of one event trigger but the output of another."
+  },
+  {
+   "id": "hf9-10",
+   "section": "HF ch9",
+   "q": "You can share a public link to a `Blocks` demo and host a `Blocks` demo on Hugging Face spaces.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Just like `Interface`, all of the sharing and hosting capabilities are the same for `Blocks` demos!"
+  }
+ ]
+}

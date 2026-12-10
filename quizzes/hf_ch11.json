@@ -1,0 +1,155 @@
+{
+ "id": "hf_ch11",
+ "title": "HF course ch. 11: Fine-tune large language models",
+ "module": 5,
+ "module_title": "Large Language Models",
+ "group": "External practice - Hugging Face course quizzes (Apache-2.0, not INFO 555 material)",
+ "origin": "external",
+ "license": "Apache-2.0",
+ "source": "EXTERNAL - Hugging Face course quiz, chapter 11 (github.com/huggingface/course). Not INFO 555 material.",
+ "questions": [
+  {
+   "id": "hf11-01",
+   "section": "HF ch11",
+   "q": "What parameters control the training duration in SFT?",
+   "options": [
+    "num_train_epochs and max_steps",
+    "batch_size and learning_rate",
+    "gradient_checkpointing and warmup_ratio"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! These parameters determine how long the model will train, either by number of epochs or total steps."
+  },
+  {
+   "id": "hf11-02",
+   "section": "HF ch11",
+   "q": "Which pattern in the loss curves indicates potential overfitting?",
+   "options": [
+    "Validation loss increases while training loss continues to decrease",
+    "Both training and validation loss decrease steadily",
+    "Training loss remains constant while validation loss decreases"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! This divergence between training and validation loss is a classic sign of overfitting."
+  },
+  {
+   "id": "hf11-03",
+   "section": "HF ch11",
+   "q": "What is gradient_accumulation_steps used for?",
+   "options": [
+    "To increase effective batch size without using more memory",
+    "To save checkpoints during training",
+    "To control the learning rate schedule"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! It accumulates gradients across multiple forward passes before updating weights."
+  },
+  {
+   "id": "hf11-04",
+   "section": "HF ch11",
+   "q": "What should you monitor during SFT training?",
+   "options": [
+    "Both quantitative metrics and qualitative outputs",
+    "Only the training loss",
+    "Only the model's output quality"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! Monitoring both types of metrics helps catch all potential issues."
+  },
+  {
+   "id": "hf11-05",
+   "section": "HF ch11",
+   "q": "What indicates healthy convergence during training?",
+   "options": [
+    "A small gap between training and validation loss",
+    "Training loss reaching zero",
+    "Validation loss being lower than training loss"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! This indicates the model is learning generalizable patterns."
+  },
+  {
+   "id": "hf11-06",
+   "section": "HF ch11",
+   "q": "What are the main advantages of using automatic benchmarks for model evaluation?",
+   "options": [
+    "They provide perfect real-world performance metrics",
+    "They allow for standardized comparison between models and provide reproducible results",
+    "They eliminate the need for any other form of evaluation"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! This is one of the key benefits of automatic benchmarks."
+  },
+  {
+   "id": "hf11-07",
+   "section": "HF ch11",
+   "q": "Which benchmark specifically tests knowledge across 57 different subjects?",
+   "options": [
+    "BBH (Big Bench Hard)",
+    "GSM8K",
+    "MMLU"
+   ],
+   "type": "mc",
+   "answer": 2,
+   "explain": "Correct! MMLU (Massive Multitask Language Understanding) tests knowledge across 57 subjects, from science to humanities."
+  },
+  {
+   "id": "hf11-08",
+   "section": "HF ch11",
+   "q": "What is LLM-as-Judge?",
+   "options": [
+    "Using one language model to evaluate another's outputs",
+    "A benchmark that tests judicial reasoning",
+    "A method for training models on legal datasets"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! This is an alternative evaluation approach that can provide more nuanced feedback."
+  },
+  {
+   "id": "hf11-09",
+   "section": "HF ch11",
+   "q": "What should be included in a comprehensive evaluation strategy?",
+   "options": [
+    "Only standard benchmarks",
+    "Standard benchmarks, custom evaluation datasets, and domain-specific testing",
+    "Only custom datasets specific to your use case"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! A comprehensive strategy should include multiple layers of evaluation."
+  },
+  {
+   "id": "hf11-10",
+   "section": "HF ch11",
+   "q": "What is a limitation of automatic benchmarks?",
+   "options": [
+    "They are too expensive to run",
+    "Benchmark performance doesn't always translate directly to real-world effectiveness",
+    "They can only evaluate small models"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! This is a key limitation to keep in mind when using automatic benchmarks."
+  },
+  {
+   "id": "hf11-11",
+   "section": "HF ch11",
+   "q": "What is the purpose of creating custom evaluation datasets?",
+   "options": [
+    "To reflect your specific use case and include real user queries from your domain",
+    "To replace standard benchmarks entirely",
+    "To make evaluation easier"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! Custom datasets help ensure evaluation is relevant to your specific needs."
+  }
+ ]
+}

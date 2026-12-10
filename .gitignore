@@ -1,0 +1,12 @@
+# keep course material and personal data out of this public repo
+*.pdf
+*.ipynb
+*.pptx
+*.png
+*.zip
+*grades*.txt
+*grades*.csv
+my_*
+private/
+__pycache__/
+.DS_Store

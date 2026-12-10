@@ -1,0 +1,334 @@
+{
+ "id": "hf_ch3",
+ "title": "HF course ch. 3: Fine-tuning a pretrained model",
+ "module": 5,
+ "module_title": "Large Language Models",
+ "group": "External practice - Hugging Face course quizzes (Apache-2.0, not INFO 555 material)",
+ "origin": "external",
+ "license": "Apache-2.0",
+ "source": "EXTERNAL - Hugging Face course quiz, chapter 3 (github.com/huggingface/course). Not INFO 555 material.",
+ "questions": [
+  {
+   "id": "hf3-01",
+   "section": "HF ch3",
+   "q": "What is the main advantage of using `Dataset.map()` with `batched=True`?",
+   "options": [
+    "It uses less memory.",
+    "It processes multiple examples at once, making tokenization much faster.",
+    "It automatically handles padding for you.",
+    "It converts the data to PyTorch tensors."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! Processing in batches allows the fast tokenizer to work on multiple examples simultaneously, significantly improving speed."
+  },
+  {
+   "id": "hf3-02",
+   "section": "HF ch3",
+   "q": "Why do we use dynamic padding instead of padding all sequences to the maximum length in the dataset?",
+   "options": [
+    "Dynamic padding is required by the model architecture.",
+    "It reduces computational overhead by only padding to the maximum length in each batch.",
+    "It improves model accuracy.",
+    "It's required when using the DataCollatorWithPadding."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! Dynamic padding avoids unnecessary computation on padding tokens by only padding to the batch maximum, not the dataset maximum."
+  },
+  {
+   "id": "hf3-03",
+   "section": "HF ch3",
+   "q": "What does the `token_type_ids` field represent in BERT tokenization?",
+   "options": [
+    "The position of each token in the sequence.",
+    "Which sentence each token belongs to when processing sentence pairs.",
+    "The attention mask for each token.",
+    "The vocabulary ID of each token."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! token_type_ids distinguish between the first sentence (0) and second sentence (1) in sentence pair tasks."
+  },
+  {
+   "id": "hf3-04",
+   "section": "HF ch3",
+   "q": "When loading a dataset with `load_dataset('glue', 'mrpc')`, what does the second argument specify?",
+   "options": [
+    "The version of the dataset to load.",
+    "The specific task or subset within the GLUE benchmark.",
+    "The split of the dataset (train/validation/test).",
+    "The format to return the data in."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! MRPC is one of the specific tasks within the larger GLUE benchmark collection."
+  },
+  {
+   "id": "hf3-05",
+   "section": "HF ch3",
+   "q": "What is the purpose of removing columns like 'sentence1' and 'sentence2' before training?",
+   "options": [
+    "To save memory during training.",
+    "The model doesn't expect these raw text columns and would throw an error.",
+    "These columns are not needed for evaluation.",
+    "It improves training speed significantly."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! Models expect numerical tensors, not raw text strings. Keeping text columns would cause errors."
+  },
+  {
+   "id": "hf3-06",
+   "section": "HF ch3",
+   "q": "What is the purpose of the processing_class parameter in the Trainer?",
+   "options": [
+    "It specifies which model architecture to use.",
+    "It tells the Trainer which tokenizer to use for processing data.",
+    "It determines the batch size for training.",
+    "It controls the evaluation frequency."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "The processing_class parameter is a modern addition that helps the Trainer know which tokenizer to use."
+  },
+  {
+   "id": "hf3-07",
+   "section": "HF ch3",
+   "q": "Which TrainingArguments parameter controls how often evaluation occurs during training?",
+   "options": [
+    "eval_frequency",
+    "eval_strategy",
+    "evaluation_steps",
+    "do_eval"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "eval_strategy can be set to 'epoch', 'steps', or 'no' to control evaluation timing."
+  },
+  {
+   "id": "hf3-08",
+   "section": "HF ch3",
+   "q": "What does fp16=True in TrainingArguments enable?",
+   "options": [
+    "16-bit integer precision for faster training.",
+    "Mixed precision training with 16-bit floating-point numbers for faster training and reduced memory usage.",
+    "Training for exactly 16 epochs.",
+    "Using 16 GPUs for distributed training."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Mixed precision training uses 16-bit floats for forward pass and 32-bit for gradients, improving speed and reducing memory usage."
+  },
+  {
+   "id": "hf3-09",
+   "section": "HF ch3",
+   "q": "What is the role of the compute_metrics function in the Trainer?",
+   "options": [
+    "It calculates the loss during training.",
+    "It converts logits to predictions and calculates evaluation metrics like accuracy and F1.",
+    "It determines which optimizer to use.",
+    "It preprocesses the training data."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "compute_metrics takes predictions and labels, then returns metrics for evaluation."
+  },
+  {
+   "id": "hf3-10",
+   "section": "HF ch3",
+   "q": "What happens when you don't provide an eval_dataset to the Trainer?",
+   "options": [
+    "Training will fail with an error.",
+    "The Trainer will automatically split the training data for evaluation.",
+    "You won't get evaluation metrics during training, but training will still work.",
+    "The model will use the training data for evaluation."
+   ],
+   "type": "mc",
+   "answer": 2,
+   "explain": "Evaluation is optional - you can train without it, but you won't see validation metrics."
+  },
+  {
+   "id": "hf3-11",
+   "section": "HF ch3",
+   "q": "What is gradient accumulation and how do you enable it?",
+   "options": [
+    "It saves gradients to disk, enabled with save_gradients=True.",
+    "It accumulates gradients over multiple batches before updating, enabled with gradient_accumulation_steps.",
+    "It speeds up gradient computation, enabled automatically with fp16.",
+    "It prevents gradient overflow, enabled with gradient_clipping=True."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "This allows you to simulate larger batch sizes by accumulating gradients over multiple forward passes."
+  },
+  {
+   "id": "hf3-12",
+   "section": "HF ch3",
+   "q": "What is the main difference between Adam and AdamW optimizers?",
+   "options": [
+    "AdamW uses a different learning rate schedule.",
+    "AdamW includes decoupled weight decay regularization.",
+    "AdamW only works with transformer models.",
+    "AdamW requires less memory than Adam."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! AdamW separates weight decay from the gradient-based parameter updates, leading to better regularization."
+  },
+  {
+   "id": "hf3-13",
+   "section": "HF ch3",
+   "q": "In a training loop, what is the correct order of operations?",
+   "options": [
+    "Forward pass → Backward pass → Optimizer step → Zero gradients",
+    "Forward pass → Backward pass → Optimizer step → Scheduler step → Zero gradients",
+    "Zero gradients → Forward pass → Optimizer step → Backward pass",
+    "Forward pass → Zero gradients → Backward pass → Optimizer step"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! This is the proper order: compute loss, compute gradients, update parameters, update learning rate, then clear gradients."
+  },
+  {
+   "id": "hf3-14",
+   "section": "HF ch3",
+   "q": "What does the 🤗 Accelerate library primarily help with?",
+   "options": [
+    "Making your models train faster by optimizing the forward pass.",
+    "Automatically selecting the best hyperparameters.",
+    "Enabling distributed training across multiple GPUs/TPUs with minimal code changes.",
+    "Converting models to different frameworks like TensorFlow."
+   ],
+   "type": "mc",
+   "answer": 2,
+   "explain": "Correct! Accelerate handles distributed training complexity, allowing your code to run on single or multiple devices seamlessly."
+  },
+  {
+   "id": "hf3-15",
+   "section": "HF ch3",
+   "q": "Why do we move batches to the device in a training loop?",
+   "options": [
+    "To make the training faster.",
+    "Because the model and data must be on the same device (CPU/GPU) for computation.",
+    "To save memory.",
+    "It's required by the DataLoader."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! PyTorch requires tensors to be on the same device for operations to work."
+  },
+  {
+   "id": "hf3-16",
+   "section": "HF ch3",
+   "q": "What does `model.eval()` do before evaluation?",
+   "options": [
+    "It freezes the model parameters so they can't be updated.",
+    "It changes the behavior of layers like dropout and batch normalization for inference.",
+    "It enables gradient computation for evaluation metrics.",
+    "It automatically calculates evaluation metrics."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! eval() mode disables dropout and uses running statistics for batch norm instead of computing them from the current batch."
+  },
+  {
+   "id": "hf3-17",
+   "section": "HF ch3",
+   "q": "What is the purpose of `torch.no_grad()` during evaluation?",
+   "options": [
+    "To prevent the model from making predictions.",
+    "To save memory and speed up computation by disabling gradient tracking.",
+    "To enable evaluation mode for the model.",
+    "To ensure consistent results across runs."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! Since we don't need gradients for evaluation, disabling them saves memory and computation."
+  },
+  {
+   "id": "hf3-18",
+   "section": "HF ch3",
+   "q": "What changes when you use 🤗 Accelerate in your training loop?",
+   "options": [
+    "You must rewrite your entire training loop from scratch.",
+    "You wrap key objects with accelerator.prepare() and use accelerator.backward() instead of loss.backward().",
+    "You need to specify the number of GPUs in your code.",
+    "You must use a different optimizer and scheduler."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! These are the main changes - prepare your objects and use accelerator.backward() for proper distributed training."
+  },
+  {
+   "id": "hf3-19",
+   "section": "HF ch3",
+   "q": "What does it typically mean when training loss decreases but validation loss starts increasing?",
+   "options": [
+    "The model is learning successfully and will continue to improve.",
+    "The model is overfitting to the training data.",
+    "The learning rate is too low.",
+    "The dataset is too small."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! This is a classic sign of overfitting - the model performs well on training data but poorly on unseen validation data."
+  },
+  {
+   "id": "hf3-20",
+   "section": "HF ch3",
+   "q": "Why do accuracy curves often show a \"steppy\" or plateau-like pattern rather than smooth increases?",
+   "options": [
+    "There's an error in the accuracy calculation.",
+    "Accuracy is a discrete metric that only changes when predictions cross decision boundaries.",
+    "The model is not learning effectively.",
+    "The batch size is too small."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! Unlike loss, accuracy depends on discrete prediction decisions, so small improvements in confidence may not change the final accuracy until a threshold is crossed."
+  },
+  {
+   "id": "hf3-21",
+   "section": "HF ch3",
+   "q": "What is the best approach when you observe erratic, highly fluctuating learning curves?",
+   "options": [
+    "Increase the learning rate to speed up convergence.",
+    "Reduce the learning rate and possibly increase the batch size.",
+    "Stop training immediately as the model won't improve.",
+    "Switch to a completely different model architecture."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! Lower learning rates and larger batch sizes typically lead to more stable training."
+  },
+  {
+   "id": "hf3-22",
+   "section": "HF ch3",
+   "q": "When should you consider using early stopping?",
+   "options": [
+    "Always, as it prevents any form of overfitting.",
+    "When validation performance stops improving or starts degrading.",
+    "Only when training loss is still decreasing rapidly.",
+    "Never, as it prevents the model from reaching its full potential."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! Early stopping helps prevent overfitting by stopping training when the model no longer generalizes better."
+  },
+  {
+   "id": "hf3-23",
+   "section": "HF ch3",
+   "q": "What indicates that your model might be underfitting?",
+   "options": [
+    "Training accuracy is much higher than validation accuracy.",
+    "Both training and validation performance are poor and plateau early.",
+    "The learning curves are very smooth with no fluctuations.",
+    "Validation loss is decreasing faster than training loss."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! Underfitting occurs when the model lacks capacity to learn the patterns, resulting in poor performance on both training and validation data."
+  }
+ ]
+}

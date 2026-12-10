@@ -1,0 +1,24 @@
+{
+  "id": "4.4", "title": "Sequence Labeling Use Cases", "module": 4, "module_title": "Sequence Processing",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 4.4 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "4.4-01", "type": "mc", "section": "4.4", "q": "Recovering missing product attributes (e.g. \"12 MP\" resolution) from product descriptions is framed as:",
+     "options": ["Document classification", "Sequence labeling over the description tokens", "Machine translation", "Clustering"], "answer": 1,
+     "explain": "Attribute values are spans in text; a challenge is the many surface forms (3mp, 3 mpix, 3 megapixels)."},
+    {"id": "4.4-02", "type": "tf", "section": "4.4", "q": "A conversational assistant that links entities in a user utterance first runs NER and then links the detected mentions to a knowledge base.", "answer": true,
+     "explain": "Two subtasks: recognition, then resolution/linking."},
+    {"id": "4.4-03", "type": "short", "section": "4.4", "q": "How can a production entity-linking system cope with a knowledge base of millions of entries under a tight memory budget?",
+     "model": "Index the KB articles (with their embeddings) on disk in a search engine such as Elasticsearch; for each mention retrieve only the top-k candidates, load just those into memory, and compare their embeddings with the mention encoding.",
+     "keywords": ["search index on disk", "retrieve top-k", "compare embeddings only for candidates"], "explain": "This keeps latency near real time."},
+    {"id": "4.4-04", "type": "mc", "section": "4.4", "q": "'Zero-shot' entity linking means linking to entities that:",
+     "options": ["Have zero mentions", "Were not in the training data or were added to the KB after training", "Have no description", "Are always the most popular"], "answer": 1,
+     "explain": "Representing entity types and descriptions as embeddings lets the model score unseen entities."},
+    {"id": "4.4-05", "type": "fill", "section": "4.4", "q": "Labeling training data automatically by aligning text with an existing knowledge base of facts is called ____ supervision.", "answer": ["distant"],
+     "explain": "Used e.g. for company-relation and multilingual relation datasets, combined with machine translation for other languages."},
+    {"id": "4.4-06", "type": "tf", "section": "4.4", "q": "Models trained on general-domain text usually transfer well to radiology reports without adaptation.", "answer": false,
+     "explain": "Radiology text is concept-dense with a different structure; domain knowledge bases (e.g. RadLex) help adapt models."},
+    {"id": "4.4-07", "type": "mc", "section": "4.4", "q": "Deciding whether event mention A (\"trial\") is part of event mention B (\"criminal process\") is:",
+     "options": ["NER", "Subevent relation extraction", "Sentiment analysis", "Tokenization"], "answer": 1,
+     "explain": "A relation-extraction task between two event mentions."}
+  ]
+}

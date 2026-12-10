@@ -1,0 +1,30 @@
+{
+  "id": "1.1", "title": "Data Acquisition", "module": 1, "module_title": "Textual Data",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 1.0-1.1 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "1.1-01", "type": "tf", "section": "1.1", "q": "A corpus is usually smaller and more task-specific than a dataset.", "answer": false,
+     "explain": "It is the other way round: a corpus is a large, general-purpose collection of documents; a dataset is a smaller, manually annotated sample built for a specific task, often a subset of a corpus."},
+    {"id": "1.1-02", "type": "mc", "section": "1.1", "q": "Why do we split a dataset into training, development and test sets?",
+     "options": ["To make training faster", "To detect and prevent overfitting and tune hyperparameters on data the model was not trained on", "Because models cannot read large files", "To balance the labels"], "answer": 1,
+     "explain": "A model evaluated on its own training data can look perfect while generalizing poorly. Held-out dev data tunes hyperparameters; held-out test data gives an unbiased final estimate."},
+    {"id": "1.1-03", "type": "fill", "section": "1.1", "q": "The split used to tune hyperparameters is called the development or ____ set.", "answer": ["validation"],
+     "explain": "Dev = validation set; it is used for model selection, while the test set is kept for the final evaluation."},
+    {"id": "1.1-04", "type": "tf", "section": "1.1", "q": "The training set typically holds the largest share of the data, often around 60-80%.", "answer": true,
+     "explain": "Most data goes to training; dev and test usually get roughly 10-20% each."},
+    {"id": "1.1-05", "type": "multi", "section": "1.1", "q": "Which are sources of textual data for an NLP project?",
+     "options": ["Off-the-shelf datasets (e.g. shared-task or hub datasets)", "Data you or your organization already own", "Web scraping of public sources", "Random number generators"], "answer": [0, 1, 2],
+     "explain": "Data comes from existing datasets, owned collections, or scraping; scraping is slow and noisy but can produce large collections."},
+    {"id": "1.1-06", "type": "mc", "section": "1.1", "q": "Which tool is designed for parsing and cleaning HTML?",
+     "options": ["Tesseract", "Beautiful Soup", "SpeechRecognition", "Enchant"], "answer": 1,
+     "explain": "Beautiful Soup (and Scrapy) handle HTML; Tesseract is OCR, SpeechRecognition is ASR, Enchant is spelling correction."},
+    {"id": "1.1-07", "type": "tf", "section": "1.1", "q": "When building a model for social-media text, keeping some spelling errors can be the right choice.", "answer": true,
+     "explain": "Cleanup depends on the task; noise such as creative spelling can carry signal (e.g. sentiment) and should sometimes be kept."},
+    {"id": "1.1-08", "type": "short", "section": "1.1", "q": "Give two reasons why extracting clean raw text from collected documents is hard.",
+     "model": "Documents arrive in many formats (HTML, PDF, scanned images via OCR, speech via ASR), so you must strip markup and metadata, restore reading order, and deal with noise such as OCR/ASR errors, typos and Unicode variants.",
+     "keywords": ["formats", "markup/metadata", "reading order", "OCR/ASR noise", "typos", "Unicode"], "explain": "Any two concrete difficulties are fine."},
+    {"id": "1.1-09", "type": "mc", "section": "1.1", "q": "Converting a scanned page image into text is done with:",
+     "options": ["ASR", "OCR", "BPE", "NER"], "answer": 1, "explain": "Optical Character Recognition (OCR), e.g. Tesseract; ASR is for speech."},
+    {"id": "1.1-10", "type": "fill", "section": "1.1", "q": "For NLP, data is usually text plus ____: markups of the linguistic phenomenon we want to learn.", "answer": ["annotations", "annotation", "labels"],
+     "explain": "Text alone is not enough for supervised learning; the annotations provide the targets."}
+  ]
+}

@@ -1,0 +1,131 @@
+{
+ "id": "hf_ch5",
+ "title": "HF course ch. 5: The Datasets library",
+ "module": 5,
+ "module_title": "Large Language Models",
+ "group": "External practice - Hugging Face course quizzes (Apache-2.0, not INFO 555 material)",
+ "origin": "external",
+ "license": "Apache-2.0",
+ "source": "EXTERNAL - Hugging Face course quiz, chapter 5 (github.com/huggingface/course). Not INFO 555 material.",
+ "questions": [
+  {
+   "id": "hf5-01",
+   "section": "HF ch5",
+   "q": "The `load_dataset()` function in 🤗 Datasets allows you to load a dataset from which of the following locations?",
+   "options": [
+    "Locally, e.g. on your laptop",
+    "The Hugging Face Hub",
+    "A remote server"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Correct! You can pass the paths of local files to the data_files argument of load_dataset() to load local datasets. Correct! You can load datasets on the Hub by providing the dataset ID, e.g. load_dataset('emotion'). Correct! You can pass URLs to the data_files argument of load_dataset() to load remote files."
+  },
+  {
+   "id": "hf5-02",
+   "section": "HF ch5",
+   "q": "Suppose you load one of the GLUE tasks as follows: Which of the following commands will produce a random sample of 50 elements from `dataset`?",
+   "options": [
+    "dataset.sample(50)",
+    "dataset.shuffle().select(range(50))",
+    "dataset.select(range(50)).shuffle()"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! As you saw in this chapter, you first shuffle the dataset and then select the samples from it.",
+   "code": "from datasets import load_dataset\n\ndataset = load_dataset(\"glue\", \"mrpc\", split=\"train\")"
+  },
+  {
+   "id": "hf5-03",
+   "section": "HF ch5",
+   "q": "Suppose you have a dataset about household pets called `pets_dataset`, which has a `name` column that denotes the name of each pet. Which of the following approaches would allow you to filter the dataset for all pets whose names start with the letter \"L\"?",
+   "options": [
+    "pets_dataset.filter(lambda x : x['name'].startswith('L'))",
+    "pets_dataset.filter(lambda x['name'].startswith('L'))",
+    "Create a function like def filter_names(x): return x['name'].startswith('L') and run pets_dataset.filter(filter_names)."
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "Correct! Using a Python lambda function for these quick filters is a great idea. Can you think of another solution? Correct! Just like with Dataset.map(), you can pass explicit functions to Dataset.filter(). This is useful when you have some complex logic that isn't suitable for a short lambda function. Which of the other solutions would work?"
+  },
+  {
+   "id": "hf5-04",
+   "section": "HF ch5",
+   "q": "What is memory mapping?",
+   "options": [
+    "A mapping between CPU and GPU RAM",
+    "A mapping between RAM and filesystem storage",
+    "A mapping between two files in the 🤗 Datasets cache"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! 🤗 Datasets treats each dataset as a memory-mapped file. This allows the library to access and operate on elements of the dataset without needing to fully load it into memory."
+  },
+  {
+   "id": "hf5-05",
+   "section": "HF ch5",
+   "q": "Which of the following are the main benefits of memory mapping?",
+   "options": [
+    "Accessing memory-mapped files is faster than reading from or writing to disk.",
+    "Applications can access segments of data in an extremely large file without having to read the whole file into RAM first.",
+    "It consumes less energy, so your battery lasts longer."
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "Correct! This allows 🤗 Datasets to be blazing fast. That's not the only benefit, though. Correct! This allows 🤗 Datasets to load multi-gigabyte datasets on your laptop without blowing up your CPU. What other advantage does memory mapping offer?"
+  },
+  {
+   "id": "hf5-06",
+   "section": "HF ch5",
+   "q": "Why does the following code fail?",
+   "options": [
+    "It tries to stream a dataset that's too large to fit in RAM.",
+    "It tries to access an IterableDataset.",
+    "The allocine dataset doesn't have a train split."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! An IterableDataset is a generator, not a container, so you should access its elements using next(iter(dataset)).",
+   "code": "from datasets import load_dataset\n\ndataset = load_dataset(\"allocine\", streaming=True, split=\"train\")\ndataset[0]"
+  },
+  {
+   "id": "hf5-07",
+   "section": "HF ch5",
+   "q": "Which of the following are the main benefits of creating a dataset card?",
+   "options": [
+    "It provides information about the intended use and supported tasks of the dataset so others in the community can make an informed decision about using it.",
+    "It helps draw attention to the biases that are present in a corpus.",
+    "It improves the chances that others in the community will use my dataset."
+   ],
+   "type": "mc",
+   "answer": 2,
+   "explain": "Correct! A well-written dataset card will tend to lead to higher usage of your precious dataset. What other benefits does it offer?"
+  },
+  {
+   "id": "hf5-08",
+   "section": "HF ch5",
+   "q": "What is semantic search?",
+   "options": [
+    "A way to search for exact matches between the words in a query and the documents in a corpus",
+    "A way to search for matching documents by understanding the contextual meaning of a query",
+    "A way to improve search accuracy"
+   ],
+   "type": "multi",
+   "answer": [
+    1,
+    2
+   ],
+   "explain": "Correct! Semantic search uses embedding vectors to represent queries and documents, and uses a similarity metric to measure the amount of overlap between them. How else might you describe it? Correct! Semantic search engines can capture the intent of a query much better than keyword matching and typically retrieve documents with higher precision. But this isn't the only right answer - what else does semantic search provide?"
+  }
+ ]
+}

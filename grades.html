@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade calculator - Applied NLP practice</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="topnav"><a class="brand" href="index.html">Applied NLP practice</a><a href="index.html">Quizzes</a><a href="grades.html">Grade calculator</a></nav>
+<div class="title-slide">
+  <h1>Final score &rarr; course grade</h1>
+  <div class="bar"></div>
+  <div class="sub">Graduate weights from the syllabus: programming 53% &middot; assignment quizzes 12% &middot; lecture quizzes 20% &middot; final exam 15%<br>
+  Your scores stay in this browser. Nothing is uploaded.</div>
+</div>
+<main class="deck">
+  <section class="slide">
+    <header><h2>Where you stand</h2><span class="meta">move the slider to try final scores</span></header>
+    <div class="body">
+      <div class="kpi">
+        <div><div class="v" id="kBank">-</div><div class="l" id="kBankL"></div></div>
+        <div><div class="v" id="kFinal">-</div><div class="l" id="kFinalL"></div></div>
+        <div class="red"><div class="v" id="kCourse">-</div><div class="l">course total</div></div>
+        <div class="red"><div class="v" id="kLetter">-</div><div class="l">letter grade</div></div>
+      </div>
+      <label class="note">Final exam points (0-150)</label>
+      <input type="range" id="finalSlider" min="0" max="150" step="1" value="120">
+      <table class="grades" style="margin-top:1rem"><tr><th>To finish with</th><th class="num">you need on the final</th></tr><tbody id="need"></tbody></table>
+      <p class="note">Letter cutoffs (edit to match the syllabus):
+        A &ge; <input id="cutA" type="number" style="width:4rem"> &nbsp; B &ge; <input id="cutB" type="number" style="width:4rem"> &nbsp;
+        C &ge; <input id="cutC" type="number" style="width:4rem"> &nbsp; D &ge; <input id="cutD" type="number" style="width:4rem"></p>
+    </div>
+    <footer><span>Category % = earned / possible of graded items (as D2L computes it)</span><span></span></footer>
+  </section>
+  <section class="slide">
+    <header><h2>Paste your D2L grades</h2><span class="meta">optional</span></header>
+    <div class="body">
+      <p>Open <b>Grades</b> in D2L, select the whole table, copy, and paste it here. Item names and "x / y" lines are read; everything else is ignored.</p>
+      <textarea id="pasteBox" class="answer" placeholder="Programming 1: Text Pre-processing&#10;70 / 70&#10;..."></textarea>
+      <div class="controls"><button class="btn red" id="paste">Read scores</button><button class="btn ghost" id="clear">Clear stored scores</button><span id="pasteMsg" class="note"></span></div>
+    </div>
+    <footer><span>Unofficial calculator - the D2L gradebook is the record</span><span></span></footer>
+  </section>
+  <div id="cats"></div>
+</main>
+<script src="assets/grades.js"></script>
+</body>
+</html>

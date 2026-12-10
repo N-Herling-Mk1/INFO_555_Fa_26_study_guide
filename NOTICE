@@ -1,0 +1,15 @@
+Third-party material
+
+quizzes/hf_ch1.json ... quizzes/hf_ch12.json
+  Questions, answer options, answer keys and explanations from the end-of-chapter
+  quizzes of the Hugging Face course, https://github.com/huggingface/course
+  Copyright the Hugging Face course authors.
+  Licensed under the Apache License, Version 2.0:
+  https://www.apache.org/licenses/LICENSE-2.0
+
+  Changes made: extracted from the course's MDX source by tools/import_hf_course.py,
+  duplicate PyTorch/TensorFlow variants removed, markup stripped, code blocks moved
+  to a separate field, and the data reformatted as JSON quiz sets.
+
+KaTeX (loaded at runtime from cdn.jsdelivr.net, not redistributed here)
+  MIT License, https://github.com/KaTeX/KaTeX

@@ -1,0 +1,131 @@
+{
+ "id": "hf_ch8",
+ "title": "HF course ch. 8: How to ask for help",
+ "module": 5,
+ "module_title": "Large Language Models",
+ "group": "External practice - Hugging Face course quizzes (Apache-2.0, not INFO 555 material)",
+ "origin": "external",
+ "license": "Apache-2.0",
+ "source": "EXTERNAL - Hugging Face course quiz, chapter 8 (github.com/huggingface/course). Not INFO 555 material.",
+ "questions": [
+  {
+   "id": "hf8-01",
+   "section": "HF ch8",
+   "q": "In which order should you read a Python traceback?",
+   "options": [
+    "From top to bottom",
+    "From bottom to top"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! One advantage of Python's tracebacks showing the exception at the bottom is that it's easier to debug when you're working in the terminal and this is the last line you see."
+  },
+  {
+   "id": "hf8-02",
+   "section": "HF ch8",
+   "q": "What is a minimal reproducible example?",
+   "options": [
+    "A simple implementation of a Transformer architecture from a research article",
+    "A compact and self-contained block of code that can be run without any external dependencies on private files or data",
+    "A screenshot of the Python traceback",
+    "A notebook that contains your whole analysis, including parts unrelated to the error"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! Minimal reproducible examples help the library's maintainers reproduce the problem you are having, so they can find solutions faster."
+  },
+  {
+   "id": "hf8-03",
+   "section": "HF ch8",
+   "q": "Suppose you try to run the following code, which throws an error: Which of the following might be a good choice for the title of a forum topic to ask for help?",
+   "options": [
+    "ImportError: cannot import name 'GPT3ForSequenceClassification' from 'transformers' (/Users/lewtun/miniconda3/envs/huggingface/lib/python3.8/site-packages/transformers/__init__.py)",
+    "Problem with from transformers import GPT3ForSequenceClassification",
+    "Why can't I import GPT3ForSequenceClassification?",
+    "Is GPT-3 supported in 🤗 Transformers?"
+   ],
+   "type": "multi",
+   "answer": [
+    2,
+    3
+   ],
+   "explain": "Good choice! This title is concise and gives the reader a clue about what might be wrong (i.e., that GPT-3 is not supported in 🤗 Transformers). Good one! Using questions as topic titles is a great way to communicate the problem to the community.",
+   "code": "from transformers import GPT3ForSequenceClassification\n\n# ImportError: cannot import name 'GPT3ForSequenceClassification' from 'transformers' (/Users/lewtun/miniconda3/envs/huggingface/lib/python3.8/site-packages/transformers/__init__.py)\n# ---------------------------------------------------------------------------\n# ImportError                               Traceback (most recent call last)\n# /var/folders/28/k4cy5q7s2hs92xq7_h89_vgm0000gn/T/ipykernel_30848/333858878.py in <module>\n# ----> 1 from transformers import GPT3ForSequenceClassification\n\n# ImportError: cannot import name 'GPT3ForSequenceClassification' from 'transformers' (/Users/lewtun/miniconda3/envs/huggingface/lib/python3.8/site-packages/transformers/__init__.py)"
+  },
+  {
+   "id": "hf8-04",
+   "section": "HF ch8",
+   "q": "Suppose you've tried to run `trainer.train()` and are faced with a cryptic error that doesn't tell you exactly where the error is coming from. Which of the following is the first place you should look for errors in your training pipeline?",
+   "options": [
+    "The optimization step where we compute gradients and perform backpropagation",
+    "The evaluation step where we compute metrics",
+    "The datasets",
+    "The dataloaders"
+   ],
+   "type": "mc",
+   "answer": 2,
+   "explain": "Correct! Looking at your data is almost always the first thing you should do, to make sure the text is encoded appropriately, has the expected features, and so on."
+  },
+  {
+   "id": "hf8-05",
+   "section": "HF ch8",
+   "q": "What is the best way to debug a CUDA error?",
+   "options": [
+    "Post the error message on the forums or GitHub.",
+    "Execute the same code on the CPU.",
+    "Read the traceback to find out what caused the error.",
+    "Reduce the batch size.",
+    "Restart the Jupyter kernel."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Exactly, that should give you a better error message!"
+  },
+  {
+   "id": "hf8-06",
+   "section": "HF ch8",
+   "q": "What is the best way to get an issue on GitHub fixed?",
+   "options": [
+    "Post a full reproducible example of the bug.",
+    "Ask every day for an update.",
+    "Inspect the source code around the bug and try to find the reason why it happens. Post the results in the issue."
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "Yes, that's the best way to help the maintainers find your bug. What else should you do? That will definitely help the maintainers! And if you do find the source of the bug and a fix, you can even open a pull request. What else should you do?"
+  },
+  {
+   "id": "hf8-07",
+   "section": "HF ch8",
+   "q": "Why is overfitting to one batch usually a good debugging technique?",
+   "options": [
+    "It isn't; overfitting is always bad and should be avoided.",
+    "It allows us to verify that the model is able to reduce the loss to zero.",
+    "It allows us to verify that the tensor shapes of our inputs and labels are correct."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! With a small batch with as little as two examples, we can quickly verify whether the model is capable of learning."
+  },
+  {
+   "id": "hf8-08",
+   "section": "HF ch8",
+   "q": "Why is it a good idea to include details on your compute environment with `transformers-cli env` when creating a new issue in the 🤗 Transformers repo?",
+   "options": [
+    "It allows the maintainers to understand which version of the library you're using.",
+    "It allows the maintainers to know whether you're running code on Windows, macOS, or Linux.",
+    "It allows the maintainers to know whether you're running code on a GPU or CPU."
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Correct! Since each major version of the library may have changes in the API, knowing which specific version you are using can help narrow down the problem. What are the other benefits? Correct! Errors can sometimes be caused by the specific operating system you are using, and knowing this helps the maintainers reproduce them locally. That's not the only reason, though. Correct! As we've seen in this chapter, code ran on GPUs or CPUs may produce diffferent results or errors, and knowing which hardware you're using can help focus the maintainers' attention. But this isn't the only benefit..."
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "id": "hf_ch12",
+ "title": "HF course ch. 12: Build reasoning models",
+ "module": 5,
+ "module_title": "Large Language Models",
+ "group": "External practice - Hugging Face course quizzes (Apache-2.0, not INFO 555 material)",
+ "origin": "external",
+ "license": "Apache-2.0",
+ "source": "EXTERNAL - Hugging Face course quiz, chapter 12 (github.com/huggingface/course). Not INFO 555 material.",
+ "questions": [
+  {
+   "id": "hf12-01",
+   "section": "HF ch12",
+   "q": "What are the key components of Reinforcement Learning?",
+   "options": [
+    "Agent, Environment, Action, Reward, and Policy",
+    "Model, Data, Loss Function, and Optimizer",
+    "Input, Output, and Hidden Layers"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! These are the fundamental components that make up a reinforcement learning system."
+  },
+  {
+   "id": "hf12-02",
+   "section": "HF ch12",
+   "q": "What is the main advantage of RLHF for training language models?",
+   "options": [
+    "It helps align models with human preferences and values",
+    "It makes models generate text faster",
+    "It reduces the model's memory usage"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! RLHF uses human feedback to guide models toward more helpful, harmless, and aligned behavior."
+  },
+  {
+   "id": "hf12-03",
+   "section": "HF ch12",
+   "q": "In the context of RL for LLMs, what represents an \"action\"?",
+   "options": [
+    "Generating words or choosing responses in a conversation",
+    "Updating model weights",
+    "Processing input tokens"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! For LLMs, actions typically involve text generation decisions."
+  },
+  {
+   "id": "hf12-04",
+   "section": "HF ch12",
+   "q": "What is the role of the reward in RL training of language models?",
+   "options": [
+    "To provide feedback on how well the model's responses align with desired behavior",
+    "To measure the model's vocabulary size",
+    "To determine the model's training speed"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! Rewards guide the model toward generating more helpful, truthful, and appropriate responses."
+  },
+  {
+   "id": "hf12-05",
+   "section": "HF ch12",
+   "q": "What is a reward in the context of RL for LLMs?",
+   "options": [
+    "A numerical score that measures the quality of a response",
+    "A function that generates responses",
+    "A model that evaluates the quality of responses"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! Rewards provide feedback on response quality, guiding the model toward desired behavior."
+  },
+  {
+   "id": "hf12-06",
+   "section": "HF ch12",
+   "q": "What is the main innovation of the DeepSeek R1 paper?",
+   "options": [
+    "The GRPO algorithm that enables learning from preferences with and without a reward model",
+    "Using more GPUs for training than any previous model",
+    "Creating a larger language model than existing ones"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! GRPO's key innovation is its ability to directly optimize for preference rectification, making it more efficient than traditional RL methods."
+  },
+  {
+   "id": "hf12-07",
+   "section": "HF ch12",
+   "q": "What are the four phases of the DeepSeek R1 training process?",
+   "options": [
+    "Cold Start, Reasoning RL, Rejection Sampling, and Diverse RL",
+    "Pre-training, Fine-tuning, Testing, and Deployment",
+    "Data Collection, Model Training, Evaluation, and Optimization"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! These are the exact four phases described in the paper, each serving a specific purpose in the training pipeline."
+  },
+  {
+   "id": "hf12-08",
+   "section": "HF ch12",
+   "q": "What is the 'Aha Moment' phenomenon in R1-Zero's training?",
+   "options": [
+    "A process where the model recognizes errors, self-corrects, and explains its corrections",
+    "The point where the model reaches human-level performance",
+    "When the model completes its training process"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! The paper describes this as a four-step process: initial attempt, recognition of errors, self-correction, and explanation of the improvement."
+  },
+  {
+   "id": "hf12-09",
+   "section": "HF ch12",
+   "q": "How does GRPO's group formation work?",
+   "options": [
+    "It generates multiple solutions (4-16) for the same problem and evaluates them together",
+    "It combines multiple models into one ensemble",
+    "It splits the training data into different groups"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! GRPO generates multiple attempts at solving the same problem, typically 4, 8, or 16 different attempts, which are then evaluated as a group."
+  },
+  {
+   "id": "hf12-10",
+   "section": "HF ch12",
+   "q": "What is the key difference between DeepSeek-R1-Zero and DeepSeek-R1?",
+   "options": [
+    "R1-Zero uses pure RL while R1 combines RL with supervised fine-tuning",
+    "R1-Zero is smaller than R1",
+    "R1-Zero was trained on less data"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct! As shown in the comparison table, R1-Zero uses pure RL training while R1 uses a multi-phase approach combining supervised fine-tuning with RL, resulting in better language consistency."
+  }
+ ]
+}

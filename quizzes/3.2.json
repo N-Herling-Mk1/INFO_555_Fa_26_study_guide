@@ -1,0 +1,29 @@
+{
+  "id": "3.2", "title": "Feedforward Networks for NLP", "module": 3, "module_title": "Text Classification",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 3.2 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "3.2-01", "type": "tf", "section": "3.2", "q": "Stacking units with non-linear activation functions lets a network model decision boundaries a single logistic regression cannot.", "answer": true,
+     "explain": "Composing non-linear units produces non-linear functions of the input."},
+    {"id": "3.2-02", "type": "fill", "section": "3.2", "q": "ReLU is defined as $\\text{relu}(z) = \\max(0, ____)$.", "answer": ["z"],
+     "explain": "Other activations: sigmoid, tanh, softplus $\\log(1+e^z)$."},
+    {"id": "3.2-03", "type": "mc", "section": "3.2", "q": "For a multi-class task with K classes, the output layer usually has:",
+     "options": ["1 sigmoid unit", "K units with softmax", "K units with ReLU", "2 units with tanh"], "answer": 1,
+     "explain": "Binary: one sigmoid. Multi-class: K units + softmax. Multi-label: K sigmoids."},
+    {"id": "3.2-04", "type": "calc", "section": "3.2", "q": "A network averages 300-dim word embeddings, feeds them into a 64-unit hidden layer, then a 3-class softmax output. How many weights + biases are in the two dense layers?", "answer": 19459, "tol": 0,
+     "explain": "Hidden: $300 \\times 64 + 64 = 19{,}264$. Output: $64 \\times 3 + 3 = 195$. Total $19{,}459$ (the embedding table is extra)."},
+    {"id": "3.2-05", "type": "mc", "section": "3.2", "q": "An embedding layer is best described as:",
+     "options": ["A fixed one-hot encoder", "A trainable lookup table mapping each word id to a dense vector", "A softmax over the vocabulary", "A pooling operation"], "answer": 1,
+     "explain": "Its values are learned during training and can be initialized from pre-trained vectors such as GloVe."},
+    {"id": "3.2-06", "type": "mc", "section": "3.2", "q": "Average pooling over word embeddings is used to:",
+     "options": ["Increase the vocabulary", "Turn a variable number of word vectors into one fixed-size text vector", "Compute gradients", "Normalize labels"], "answer": 1,
+     "explain": "Sum pooling (or other pooling) is an alternative."},
+    {"id": "3.2-07", "type": "tf", "section": "3.2", "q": "For text matching with a feedforward network, a common design pools each text separately and concatenates the two pooled vectors.", "answer": true,
+     "explain": "The merged vector then goes through hidden layers to the output."},
+    {"id": "3.2-08", "type": "short", "section": "3.2", "q": "What does backpropagation contribute on top of gradient descent?",
+     "model": "It uses the chain rule to compute the derivative of the cost with respect to every weight efficiently, layer by layer from the output back to the input, reusing the derivatives already computed for later layers.",
+     "keywords": ["chain rule", "layer by layer backward", "reuse of computed derivatives"], "explain": "Steps: forward pass on a batch, compute cost, backpropagate, update."},
+    {"id": "3.2-09", "type": "multi", "section": "3.2", "q": "Which architecture choices are typically decided using the development set?",
+     "options": ["Number of hidden layers", "Units per layer", "Activation functions", "The test-set labels"], "answer": [0, 1, 2],
+     "explain": "Architecture design is empirical; never tune on the test set."}
+  ]
+}

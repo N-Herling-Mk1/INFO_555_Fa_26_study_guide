@@ -1,0 +1,21 @@
+{
+  "id": "2.3", "title": "Additional Features", "module": 2, "module_title": "Text Representation",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 2.3 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "2.3-01", "type": "mc", "section": "2.3", "q": "How many word bigrams does the token sequence \"deep models learn fast\" contain?",
+     "options": ["2", "3", "4", "6"], "answer": 1,
+     "explain": "A sequence of $n$ tokens has $n-1$ bigrams: deep models, models learn, learn fast."},
+    {"id": "2.3-02", "type": "tf", "section": "2.3", "q": "Adding n-grams to the vocabulary recovers some local word-order information lost by plain bag-of-words.", "answer": true,
+     "explain": "'not good' as a bigram feature keeps the negation next to the adjective; the cost is a much larger vocabulary."},
+    {"id": "2.3-03", "type": "mc", "section": "2.3", "q": "For spam detection, \"number of recipients\" is best encoded as a:",
+     "options": ["Boolean feature", "Numerical feature", "One-hot categorical feature", "Bigram"], "answer": 1,
+     "explain": "A count is a real numeric value."},
+    {"id": "2.3-04", "type": "mc", "section": "2.3", "q": "An email-domain feature with values {gmail, outlook, yahoo, other} is encoded as:",
+     "options": ["A single integer 0-3", "A one-hot vector of length 4", "A TF-IDF weight", "A boolean"], "answer": 1,
+     "explain": "Categorical features use one-hot encoding to avoid an artificial ordering."},
+    {"id": "2.3-05", "type": "fill", "section": "2.3", "q": "Extra boolean, numerical and categorical features are combined with the text vector by ____ them to it.", "answer": ["concatenating", "appending", "concatenate"],
+     "explain": "The final input is [text vector ; extra features]."},
+    {"id": "2.3-06", "type": "tf", "section": "2.3", "q": "A boolean feature such as \"sender is known\" takes the value 1 if true and 0 otherwise.", "answer": true,
+     "explain": "Boolean features are binary indicators."}
+  ]
+}

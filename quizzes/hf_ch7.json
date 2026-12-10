@@ -1,0 +1,209 @@
+{
+ "id": "hf_ch7",
+ "title": "HF course ch. 7: Classical NLP tasks",
+ "module": 5,
+ "module_title": "Large Language Models",
+ "group": "External practice - Hugging Face course quizzes (Apache-2.0, not INFO 555 material)",
+ "origin": "external",
+ "license": "Apache-2.0",
+ "source": "EXTERNAL - Hugging Face course quiz, chapter 7 (github.com/huggingface/course). Not INFO 555 material.",
+ "questions": [
+  {
+   "id": "hf7-01",
+   "section": "HF ch7",
+   "q": "Which of the following tasks can be framed as a token classification problem?",
+   "options": [
+    "Find the grammatical components in a sentence.",
+    "Find whether a sentence is grammatically correct or not.",
+    "Find the persons mentioned in a sentence.",
+    "Find the chunk of words in a sentence that answers a question."
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "Correct! We can then label each word as a noun, verb, etc. Correct! We can label each word as person or not person."
+  },
+  {
+   "id": "hf7-02",
+   "section": "HF ch7",
+   "q": "What part of the preprocessing for token classification differs from the other preprocessing pipelines?",
+   "options": [
+    "There is no need to do anything; the texts are already tokenized.",
+    "The texts are given as words, so we only need to apply subword tokenization.",
+    "We use -100 to label the special tokens.",
+    "We need to make sure to truncate or pad the labels to the same size as the inputs, when applying truncation/padding."
+   ],
+   "type": "multi",
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "Correct! This is different from the usual preprocessing, where we need to apply the full tokenization pipeline. Can you think of another difference? Indeed! That's not the only difference, though."
+  },
+  {
+   "id": "hf7-03",
+   "section": "HF ch7",
+   "q": "What problem arises when we tokenize the words in a token classification problem and want to label the tokens?",
+   "options": [
+    "The tokenizer adds special tokens and we have no labels for them.",
+    "Each word can produce several tokens, so we end up with more tokens than we have labels.",
+    "The added tokens have no labels, so there is no problem."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "That is the main problem, and we need to align the original labels with the tokens."
+  },
+  {
+   "id": "hf7-04",
+   "section": "HF ch7",
+   "q": "What does \"domain adaptation\" mean?",
+   "options": [
+    "It's when we run a model on a dataset and get the predictions for each sample in that dataset.",
+    "It's when we train a model on a dataset.",
+    "It's when we fine-tune a pretrained model on a new dataset, and it gives predictions that are more adapted to that dataset",
+    "It's when we add misclassified samples to a dataset to make our model more robust."
+   ],
+   "type": "mc",
+   "answer": 2,
+   "explain": "Correct! The model adapted its knowledge to the new dataset."
+  },
+  {
+   "id": "hf7-05",
+   "section": "HF ch7",
+   "q": "What are the labels in a masked language modeling problem?",
+   "options": [
+    "Some of the tokens in the input sentence are randomly masked and the labels are the original input tokens.",
+    "Some of the tokens in the input sentence are randomly masked and the labels are the original input tokens, shifted to the left.",
+    "Some of the tokens in the input sentence are randomly masked, and the label is whether the sentence is positive or negative.",
+    "Some of the tokens in the two input sentences are randomly masked, and the label is whether the two sentences are similar or not."
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "That's it!"
+  },
+  {
+   "id": "hf7-06",
+   "section": "HF ch7",
+   "q": "Which of these tasks can be seen as a sequence-to-sequence problem?",
+   "options": [
+    "Writing short reviews of long documents",
+    "Answering questions about a document",
+    "Translating a text in Chinese into English",
+    "Fixing the messages sent by my nephew/friend so they're in proper English"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Yes, that's a summarization problem. Try another answer! This can be framed as a sequence-to-sequence problem. It's not the only right answer, though. That's definitely a sequence-to-sequence problem. Can you spot another one? That's a kind of translation problem, so definitely a sequence-to-sequence task. This isn't the only right answer, though!"
+  },
+  {
+   "id": "hf7-07",
+   "section": "HF ch7",
+   "q": "What is the proper way to preprocess the data for a sequence-to-sequence problem?",
+   "options": [
+    "The inputs and targets have to be sent together to the tokenizer with inputs=... and targets=....",
+    "The inputs and the targets both have to be preprocessed, in two separate calls to the tokenizer.",
+    "As usual, we just have to tokenize the inputs.",
+    "The inputs have to be sent to the tokenizer, and the targets too, but under a special context manager."
+   ],
+   "type": "mc",
+   "answer": 3,
+   "explain": "That's correct, the tokenizer needs to be put into target mode by that context manager."
+  },
+  {
+   "id": "hf7-08",
+   "section": "HF ch7",
+   "q": "Why is there a specific subclass of `Trainer` for sequence-to-sequence problems?",
+   "options": [
+    "Because sequence-to-sequence problems use a custom loss, to ignore the labels set to -100",
+    "Because sequence-to-sequence problems require a special evaluation loop",
+    "Because the targets are texts in sequence-to-sequence problems",
+    "Because we use two models in sequence-to-sequence problems"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "That's correct. Sequence-to-sequence models' predictions are often run using the generate() method."
+  },
+  {
+   "id": "hf7-09",
+   "section": "HF ch7",
+   "q": "Why is it often unnecessary to specify a loss when calling `compile()` on a Transformer model?",
+   "options": [
+    "Because Transformer models are trained with unsupervised learning",
+    "Because the model's internal loss output is used by default",
+    "Because we compute metrics after training instead",
+    "Because loss is specified in `model.fit()` instead"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "That's correct!"
+  },
+  {
+   "id": "hf7-10",
+   "section": "HF ch7",
+   "q": "When should you pretrain a new model?",
+   "options": [
+    "When there is no pretrained model available for your specific language",
+    "When you have lots of data available, even if there is a pretrained model that could work on it",
+    "When you have concerns about the bias of the pretrained model you are using",
+    "When the pretrained models available are just not good enough"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "That's correct. That is true, but you have to make very sure the data you will use for training is really better."
+  },
+  {
+   "id": "hf7-11",
+   "section": "HF ch7",
+   "q": "Why is it easy to pretrain a language model on lots and lots of texts?",
+   "options": [
+    "Because there are plenty of texts available on the internet",
+    "Because the pretraining objective does not require humans to label the data",
+    "Because the 🤗 Transformers library only requires a few lines of code to start the training"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "That's correct, language modeling is a self-supervised problem."
+  },
+  {
+   "id": "hf7-12",
+   "section": "HF ch7",
+   "q": "What are the main challenges when preprocessing data for a question answering task?",
+   "options": [
+    "You need to tokenize the inputs.",
+    "You need to deal with very long contexts, which give several training features that may or may not have the answer in them.",
+    "You need to tokenize the answers to the question as well as the inputs.",
+    "From the answer span in the text, you have to find the start and end token in the tokenized input."
+   ],
+   "type": "multi",
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "This is definitely one of the challenges. That's one of the hard parts, yes!"
+  },
+  {
+   "id": "hf7-13",
+   "section": "HF ch7",
+   "q": "How is post-processing usually done in question answering?",
+   "options": [
+    "The model gives you the start and end positions of the answer, and you just have to decode the corresponding span of tokens.",
+    "The model gives you the start and end positions of the answer for each feature created by one example, and you just have to decode the corresponding span of tokens in the one that has the best score.",
+    "The model gives you the start and end positions of the answer for each feature created by one example, and you just have to match them to the span in the context for the one that has the best score.",
+    "The model generates an answer, and you just have to decode it."
+   ],
+   "type": "mc",
+   "answer": 2,
+   "explain": "That's it in a nutshell!"
+  }
+ ]
+}

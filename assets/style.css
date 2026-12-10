@@ -1,0 +1,140 @@
+/* Applied NLP practice - styled after the course slide decks:
+   navy header band, red rule, white body, Calibri, red bullets, thin red footer rule with the module name. */
+:root {
+  --navy: #0C234B;
+  --red: #AB0520;
+  --azurite: #1E5288;
+  --ink: #111;
+  --muted: #555;
+  --rule: #d9d9d9;
+  --ok: #1E5288;
+  --ok-bg: #eef3f9;
+  --bad: #AB0520;
+  --bad-bg: #fbeef0;
+  --font: Calibri, Carlito, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #e9ebef; color: var(--ink); font-family: var(--font); font-size: 18px; }
+a { color: var(--azurite); }
+button, input, textarea, select { font-family: var(--font); font-size: 1rem; }
+
+/* ---------- title slide (hero) ---------- */
+.title-slide {
+  background: var(--navy); color: #fff; min-height: 42vh; display: flex; flex-direction: column;
+  justify-content: flex-end; align-items: flex-end; padding: 4rem 6vw 3rem; text-align: right;
+}
+.title-slide h1 { font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 .4rem; }
+.title-slide .bar {
+  width: min(70vw, 900px); height: 6px; margin: .2rem 0 1rem;
+  background: linear-gradient(90deg, rgba(171,5,32,0) 0%, rgba(171,5,32,.55) 35%, var(--red) 100%);
+}
+.title-slide .sub { font-size: 1.15rem; line-height: 1.6; opacity: .95; }
+
+/* ---------- content slide card ---------- */
+.deck { max-width: 1100px; margin: 1.6rem auto 3rem; padding: 0 1rem; }
+.slide {
+  background: #fff; margin: 0 0 1.6rem; box-shadow: 0 2px 10px rgba(12,35,75,.12);
+  display: flex; flex-direction: column; min-height: 200px;
+}
+.slide > header {
+  background: var(--navy); color: #fff; padding: .9rem 1.6rem .8rem; border-bottom: 5px solid var(--red);
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+}
+.slide > header h2 { margin: 0; font-weight: 400; font-size: 1.7rem; }
+.slide > header .meta { font-size: .95rem; opacity: .85; white-space: nowrap; }
+.slide > .body { padding: 1.3rem 1.8rem 1.2rem; flex: 1; line-height: 1.45; }
+.slide > footer {
+  margin: 0 1rem; border-top: 1.5px solid var(--red); padding: .25rem .6rem .45rem;
+  font-size: .72rem; color: var(--azurite); display: flex; justify-content: space-between;
+}
+
+/* bullets like the slides: red dots */
+ul.bullets { list-style: none; padding-left: 1.1rem; margin: .4rem 0; }
+ul.bullets > li { position: relative; margin: .35rem 0; }
+ul.bullets > li::before { content: "\2022"; color: var(--red); position: absolute; left: -1rem; }
+ul.bullets ul.bullets { font-size: .92em; }
+
+/* ---------- index grid ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .9rem; }
+.tile {
+  display: block; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--rule);
+  border-left: 5px solid var(--navy); padding: .7rem .9rem .6rem; transition: border-color .15s, transform .15s;
+}
+.tile:hover { border-left-color: var(--red); transform: translateY(-1px); }
+.tile .sec { color: var(--azurite); font-size: .85rem; }
+.tile .name { font-size: 1.08rem; margin: .1rem 0 .2rem; }
+.tile .count { color: var(--muted); font-size: .82rem; }
+.tile .done { float: right; font-size: .8rem; color: var(--red); }
+.module-title { color: var(--navy); font-size: 1.3rem; margin: 1.4rem 0 .6rem; border-bottom: 2px solid var(--red); padding-bottom: .2rem; }
+
+/* ---------- quiz ---------- */
+.progress { height: 5px; background: #e3e6ec; margin: 0 1rem; }
+.progress > div { height: 100%; background: var(--red); width: 0; transition: width .2s; }
+.qtext { font-size: 1.12rem; margin: 0 0 1rem; white-space: pre-wrap; }
+.qtext code, .explain code, .model code { background: #f1f3f7; padding: 0 .25rem; font-family: Consolas, "Courier New", monospace; font-size: .9em; }
+pre.code { background: #f4f6fa; border-left: 4px solid var(--navy); padding: .7rem 1rem; overflow-x: auto; font-size: .85rem; }
+.options { list-style: none; padding: 0; margin: 0; }
+.options li { margin: .35rem 0; }
+.options label {
+  display: flex; gap: .7rem; align-items: flex-start; padding: .5rem .7rem; border: 1px solid var(--rule); cursor: pointer;
+}
+.options label:hover { border-color: var(--azurite); }
+.options input { margin-top: .3rem; accent-color: var(--red); }
+.options .letter { color: var(--red); min-width: 1.3rem; }
+.options label.right { border-color: var(--ok); background: var(--ok-bg); }
+.options label.wrong { border-color: var(--bad); background: var(--bad-bg); }
+input.answer, textarea.answer { width: 100%; padding: .55rem .7rem; border: 1px solid #b9c0cc; }
+textarea.answer { min-height: 6rem; resize: vertical; }
+.controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; align-items: center; }
+.btn { text-decoration: none; 
+  background: var(--navy); color: #fff; border: 0; padding: .5rem 1.1rem; cursor: pointer;
+}
+.btn:hover { background: var(--azurite); }
+.btn.red { background: var(--red); }
+.btn.ghost { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+.btn:disabled { opacity: .45; cursor: default; }
+.feedback { margin-top: 1rem; padding: .7rem 1rem; border-left: 5px solid; }
+.feedback.ok { border-color: var(--ok); background: var(--ok-bg); }
+.feedback.bad { border-color: var(--bad); background: var(--bad-bg); }
+.feedback.info { border-color: var(--navy); background: #f3f5f9; }
+.feedback .verdict { font-weight: 700; }
+.model { margin: .5rem 0; padding: .5rem .8rem; background: #f6f7fa; border: 1px dashed #b9c0cc; }
+.selfgrade { display: flex; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
+.tag { display: inline-block; font-size: .75rem; padding: .05rem .45rem; border: 1px solid var(--rule); color: var(--muted); margin-right: .3rem; }
+.tag.synth { border-color: var(--red); color: var(--red); }
+.score-big { font-size: 3rem; color: var(--navy); margin: .2rem 0; }
+table.review { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.review th, table.review td { border-bottom: 1px solid var(--rule); padding: .35rem .4rem; text-align: left; vertical-align: top; }
+table.review th { color: var(--navy); border-bottom: 2px solid var(--red); }
+.pill-ok { color: var(--ok); font-weight: 700; } .pill-bad { color: var(--bad); font-weight: 700; } .pill-half { color: #8a6d00; font-weight: 700; }
+
+/* ---------- grades ---------- */
+table.grades { width: 100%; border-collapse: collapse; margin: .4rem 0 1rem; }
+table.grades th, table.grades td { border-bottom: 1px solid var(--rule); padding: .3rem .4rem; }
+table.grades th { text-align: left; color: var(--navy); border-bottom: 2px solid var(--red); font-weight: 600; }
+table.grades input { width: 5.2rem; padding: .25rem .35rem; border: 1px solid #b9c0cc; text-align: right; }
+table.grades td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.kpi { display: flex; flex-wrap: wrap; gap: 1rem; margin: .5rem 0 1rem; }
+.kpi > div { flex: 1 1 180px; background: #f5f7fa; border-top: 4px solid var(--navy); padding: .6rem .9rem; }
+.kpi .v { font-size: 2rem; color: var(--navy); font-variant-numeric: tabular-nums; }
+.kpi .l { font-size: .85rem; color: var(--muted); }
+.kpi > div.red { border-top-color: var(--red); }
+input[type=range] { width: 100%; accent-color: var(--red); }
+.note { font-size: .85rem; color: var(--muted); }
+.topnav { background: var(--navy); padding: .45rem 1.2rem; display: flex; gap: 1.2rem; font-size: .95rem; }
+.topnav a { color: #fff; text-decoration: none; opacity: .9; }
+.topnav a:hover { opacity: 1; text-decoration: underline; }
+.topnav .brand { margin-right: auto; opacity: 1; }
+@media (max-width: 640px) { .slide > .body { padding: 1rem; } .slide > header h2 { font-size: 1.3rem; } }
+
+/* full-page quiz layout */
+.qitem { display: flex; gap: .8rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.qitem:last-child { border-bottom: 0; }
+.qnum { color: var(--red); font-weight: 700; min-width: 1.8rem; font-size: 1.12rem; }
+.qmain { flex: 1; min-width: 0; }
+.options.inline { display: flex; gap: .6rem; flex-wrap: wrap; }
+.options.inline li { margin: 0; }
+.options.inline label { min-width: 7rem; }
+.reveal { margin-top: .2rem; }
+.answerbox { margin-top: .7rem; }
+.explain { margin-top: .4rem; }

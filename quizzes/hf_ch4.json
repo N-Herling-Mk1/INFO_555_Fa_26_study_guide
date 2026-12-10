@@ -1,0 +1,157 @@
+{
+ "id": "hf_ch4",
+ "title": "HF course ch. 4: Sharing models and tokenizers",
+ "module": 5,
+ "module_title": "Large Language Models",
+ "group": "External practice - Hugging Face course quizzes (Apache-2.0, not INFO 555 material)",
+ "origin": "external",
+ "license": "Apache-2.0",
+ "source": "EXTERNAL - Hugging Face course quiz, chapter 4 (github.com/huggingface/course). Not INFO 555 material.",
+ "questions": [
+  {
+   "id": "hf4-01",
+   "section": "HF ch4",
+   "q": "What are models on the Hub limited to?",
+   "options": [
+    "Models from the 🤗 Transformers library.",
+    "All models with a similar interface to 🤗 Transformers.",
+    "There are no limits.",
+    "Models that are in some way related to NLP."
+   ],
+   "type": "mc",
+   "answer": 2,
+   "explain": "Right! There are no limits when uploading models to the Hub."
+  },
+  {
+   "id": "hf4-02",
+   "section": "HF ch4",
+   "q": "How can you manage models on the Hub?",
+   "options": [
+    "Through a GCP account.",
+    "Through peer-to-peer distribution.",
+    "Through git and git-lfs."
+   ],
+   "type": "mc",
+   "answer": 2,
+   "explain": "Correct! Models on the Hub are simple Git repositories, leveraging git-lfs for large files."
+  },
+  {
+   "id": "hf4-03",
+   "section": "HF ch4",
+   "q": "What can you do using the Hugging Face Hub web interface?",
+   "options": [
+    "Fork an existing repository.",
+    "Create a new model repository.",
+    "Manage and edit files.",
+    "Upload files.",
+    "See diffs across versions."
+   ],
+   "type": "multi",
+   "answer": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "explain": "Correct! That's not all you can do, though. Correct! That's not the only right answer, though. Right! But that's not all. Correct! That's not all you can do, though."
+  },
+  {
+   "id": "hf4-04",
+   "section": "HF ch4",
+   "q": "What is a model card?",
+   "options": [
+    "A rough description of the model, therefore less important than the model and tokenizer files.",
+    "A way to ensure reproducibility, reusability, and fairness.",
+    "A Python file that can be run to retrieve information about the model."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Correct! Sharing the right information in the model card will help users leverage your model and be aware of its limits and biases."
+  },
+  {
+   "id": "hf4-05",
+   "section": "HF ch4",
+   "q": "Which of these objects of the 🤗 Transformers library can be directly shared on the Hub with `push_to_hub()`?",
+   "options": [
+    "A tokenizer",
+    "A model configuration",
+    "A model",
+    "A Trainer"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Correct! All tokenizers have the push_to_hub method, and using it will push all the tokenizer files (vocabulary, architecture of the tokenizer, etc.) to a given repo. That's not the only right answer, though! Right! All model configurations have the push_to_hub method, and using it will push them to a given repo. What else can you share? Correct! All models have the push_to_hub method, and using it will push them and their configuration files to a given repo. That's not all you can share, though. That's right — the Trainer also implements the push_to_hub method, and using it will upload the model, its configuration, the tokenizer, and a model card draft to a given repo. Try another answer!"
+  },
+  {
+   "id": "hf4-06",
+   "section": "HF ch4",
+   "q": "Which of these objects of the 🤗 Transformers library can be directly shared on the Hub with `push_to_hub()`? push_to_hub method, and using it will push all the tokenizer files (vocabulary, architecture of the tokenizer, etc.) to a given repo. That's not the only right answer, though!\", correct: true }, { text: \"A model configuration\", explain: \"Right! All model configurations have the push_to_hub method, and using it will push them to a given repo. What else can you share?\", correct: true }, { text: \"A model\", explain: \"Correct! All models have the push_to_hub method, and using it will push them and their configuration files to a given repo. That's not all you can share, though.\", correct: true }, { text: \"A Trainer\", explain: \"That's right — the Trainer also implements the push_to_hub method, and using it will upload the model, its configuration, the tokenizer, and a model card draft to a given repo. Try another answer!\", correct: true } ]} />",
+   "options": [
+    "A tokenizer",
+    "A model configuration",
+    "A model",
+    "All of the above with a dedicated callback"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Correct! All tokenizers have the push_to_hub method, and using it will push all the tokenizer files (vocabulary, architecture of the tokenizer, etc.) to a given repo. That's not the only right answer, though! Right! All model configurations have the push_to_hub method, and using it will push them to a given repo. What else can you share? Correct! All models have the push_to_hub method, and using it will push them and their configuration files to a given repo. That's not all you can share, though. That's right — the PushToHubCallback will regularly send all of those objects to a repo during training."
+  },
+  {
+   "id": "hf4-07",
+   "section": "HF ch4",
+   "q": "What is the first step when using the `push_to_hub()` method or the CLI tools?",
+   "options": [
+    "Log in on the website.",
+    "Run 'huggingface-cli login' in a terminal.",
+    "Run 'notebook_login()' in a notebook."
+   ],
+   "type": "multi",
+   "answer": [
+    1,
+    2
+   ],
+   "explain": "Correct — this will download and cache your personal token. Correct — this will display a widget to let you authenticate."
+  },
+  {
+   "id": "hf4-08",
+   "section": "HF ch4",
+   "q": "You're using a model and a tokenizer — how can you upload them to the Hub?",
+   "options": [
+    "By calling the push_to_hub method directly on the model and the tokenizer.",
+    "Within the Python runtime, by wrapping them in a huggingface_hub utility.",
+    "By saving them to disk and calling transformers-cli upload-model"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Correct!"
+  },
+  {
+   "id": "hf4-09",
+   "section": "HF ch4",
+   "q": "Which git operations can you do with the `Repository` class?",
+   "options": [
+    "A commit.",
+    "A pull",
+    "A push",
+    "A merge"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Correct, the git_commit() method is there for that. That is the purpose of the git_pull() method. The method git_push() does this."
+  }
+ ]
+}

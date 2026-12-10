@@ -1,0 +1,132 @@
+{
+ "id": "4.1",
+ "title": "CNNs and RNNs for Text Classification",
+ "module": 4,
+ "module_title": "Sequence Processing",
+ "origin": "synthetic",
+ "source": "SYNTHETIC - practice questions written for the 4.1 lecture topics",
+ "license": "CC BY 4.0",
+ "questions": [
+  {
+   "id": "4.1-01",
+   "type": "tf",
+   "section": "4.1",
+   "q": "A text CNN slides a filter over windows of n consecutive word embeddings, producing one feature value per window.",
+   "answer": true,
+   "explain": "$c_{ij} = f(\\mathbf w \\cdot \\mathbf x_{j:j+n-1} + b)$; the sequence of values is the filter's feature map."
+  },
+  {
+   "id": "4.1-02",
+   "type": "calc",
+   "section": "4.1",
+   "q": "A filter spans 3 words of 50-dimensional embeddings. How many parameters does it have, including its bias?",
+   "answer": 151,
+   "tol": 0,
+   "explain": "$3 \\times 50$ weights $+ 1$ bias $= 151$."
+  },
+  {
+   "id": "4.1-03",
+   "type": "calc",
+   "section": "4.1",
+   "q": "A 10-token sentence, window size 3, stride 2, no padding. How many values are in the feature map?",
+   "answer": 4,
+   "tol": 0,
+   "explain": "$\\lfloor (10-3)/2 \\rfloor + 1 = 4$ (windows starting at tokens 1, 3, 5, 7)."
+  },
+  {
+   "id": "4.1-04",
+   "type": "mc",
+   "section": "4.1",
+   "q": "After convolution, max-pooling over each feature map gives:",
+   "options": [
+    "One value per filter, independent of sentence length",
+    "One value per token",
+    "The average embedding",
+    "The stride"
+   ],
+   "answer": 0,
+   "explain": "Concatenating the per-filter maxima gives a fixed-size vector for the output layer."
+  },
+  {
+   "id": "4.1-05",
+   "type": "mc",
+   "section": "4.1",
+   "q": "Dilation in a convolution:",
+   "options": [
+    "Adds more filters",
+    "Spreads the receptive field (skipping positions) to cover more context with the same parameters",
+    "Reduces the embedding size",
+    "Is the same as stride"
+   ],
+   "answer": 1,
+   "explain": "Stride is the step between windows; dilation is the gap inside a window."
+  },
+  {
+   "id": "4.1-06",
+   "type": "fill",
+   "section": "4.1",
+   "q": "An RNN updates its hidden state as $h_t = f(h_{t-1}V + i_t W + b)$; the same V and W are ____ across all time steps.",
+   "answer": [
+    "shared",
+    "reused",
+    "the same"
+   ],
+   "explain": "Only one V and one W are learned, whatever the sequence length."
+  },
+  {
+   "id": "4.1-07",
+   "type": "calc",
+   "section": "4.1",
+   "q": "A simple RNN has 50-dim inputs and a 128-dim hidden state. Count the parameters in V, W and b.",
+   "answer": 22912,
+   "tol": 0,
+   "explain": "$V: 128\\times128 = 16{,}384$; $W: 50\\times128 = 6{,}400$; $b: 128$. Total $22{,}912$."
+  },
+  {
+   "id": "4.1-08",
+   "type": "mc",
+   "section": "4.1",
+   "q": "For text classification with a unidirectional RNN, the output layer usually reads:",
+   "options": [
+    "The first hidden state $h_1$",
+    "The last hidden state $h_n$",
+    "The embedding matrix",
+    "The input tokens"
+   ],
+   "answer": 1,
+   "explain": "$o = g(h_n U + b_o)$: the final state summarizes the whole sequence."
+  },
+  {
+   "id": "4.1-09",
+   "type": "short",
+   "section": "4.1",
+   "q": "Why use a bidirectional RNN? Give an example sentence where it helps.",
+   "model": "A forward RNN only sees earlier tokens, but later words can change how earlier ones should be read: in \"The bank was steep and muddy\", only the words after \"bank\" show it means a riverbank. A Bi-RNN runs one RNN forward and one backward and combines them (sum, product or concatenation).",
+   "keywords": [
+    "only past context",
+    "later tokens re-interpret",
+    "forward + backward",
+    "combine"
+   ],
+   "explain": "Cost: two RNNs to train."
+  },
+  {
+   "id": "4.1-10",
+   "type": "multi",
+   "section": "4.1",
+   "q": "Ways to combine the forward and backward RNN states before the output layer:",
+   "options": [
+    "Sum",
+    "Element-wise multiplication",
+    "Concatenation",
+    "Max-pooling over filters"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "All three appear as standard options."
+  }
+ ]
+}

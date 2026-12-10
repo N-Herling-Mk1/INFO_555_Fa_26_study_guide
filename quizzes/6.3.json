@@ -1,0 +1,25 @@
+{
+  "id": "6.3", "title": "LLM Augmentation and Agents", "module": 6, "module_title": "Paradigm Shift",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 6.3 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "6.3-01", "type": "mc", "section": "6.3", "q": "Retrieval-Augmented Generation (RAG):",
+     "options": ["Retrains the LLM on each query", "Retrieves relevant external chunks and adds them to the prompt as context", "Compresses the model", "Is a decoding strategy"], "answer": 1,
+     "explain": "Pipeline: chunk documents -> encode -> store in a vector database; at query time encode the query the same way, retrieve top-k, prompt the LLM."},
+    {"id": "6.3-02", "type": "multi", "section": "6.3", "q": "Common document-chunking strategies for RAG:",
+     "options": ["Fixed size (e.g. 200 tokens)", "Semantic chunking by headings/sections", "Overlapping windows to preserve context", "Random shuffling of words"], "answer": [0, 1, 2],
+     "explain": "Overlap helps when an answer spans a chunk boundary."},
+    {"id": "6.3-03", "type": "tf", "section": "6.3", "q": "The query must be encoded with the same method used for the document chunks.", "answer": true,
+     "explain": "Similarity scores are only meaningful in a shared vector space."},
+    {"id": "6.3-04", "type": "mc", "section": "6.3", "q": "Putting the earlier turns of a chat back into the prompt gives an LLM:",
+     "options": ["Long-term memory", "Short-term memory, limited by the maximum input length", "New weights", "A tool"], "answer": 1,
+     "explain": "Long-term memory stores (summarized) past conversations in a database and retrieves relevant parts for new queries."},
+    {"id": "6.3-05", "type": "short", "section": "6.3", "q": "Describe how an LLM uses an external tool, given that it cannot run the tool itself.",
+     "model": "The prompt lists available tools and instructions for calling them; the LLM outputs which tool to use with arguments (a function call); the system parses that action, runs the tool externally, and prompts the LLM again with the query plus the tool result to produce the answer.",
+     "keywords": ["tool list in prompt", "LLM emits function call", "executed externally", "result fed back"], "explain": "Tools include databases, web search, vector stores, scripts and APIs."},
+    {"id": "6.3-06", "type": "fill", "section": "6.3", "q": "The agent framework that alternates Thought, Action (tool call) and Observation until the answer is reached is called ____.", "answer": ["ReAct"],
+     "explain": "Reasoning + Acting; the loop stops at an answer or a maximum number of iterations."},
+    {"id": "6.3-07", "type": "mc", "section": "6.3", "q": "In an LLM agent, the LLM plays the role of:",
+     "options": ["The vector database", "The reasoning core that understands the request, plans, and chooses actions", "The tokenizer", "The GPU"], "answer": 1,
+     "explain": "Agents combine the LLM with tools, memory and retrieval."}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "3.1", "title": "Linear Classifiers", "module": 3, "module_title": "Text Classification",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 3.1 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "3.1-01", "type": "calc", "section": "3.1", "q": "A logistic regression with one feature has $w = 0.5$, $b = -1$. For $x = 4$ compute $\\sigma(wx + b)$ (3 decimals).", "answer": 0.731, "tol": 0.002,
+     "explain": "$z = 0.5 \\cdot 4 - 1 = 1$, $\\sigma(1) = 1/(1+e^{-1}) = 0.731$."},
+    {"id": "3.1-02", "type": "tf", "section": "3.1", "q": "The bias term shifts the sigmoid curve left or right along the input axis.", "answer": true,
+     "explain": "The weight controls steepness and direction; the bias moves the point where the output crosses 0.5."},
+    {"id": "3.1-03", "type": "calc", "section": "3.1", "q": "Labels $y = (1,0,1,0)$, predicted probabilities $p = (0.8, 0.3, 0.6, 0.1)$. Compute the mean binary cross-entropy with natural log (3 decimals).", "answer": 0.299, "tol": 0.002,
+     "explain": "$-\\frac14[\\ln 0.8 + \\ln 0.7 + \\ln 0.6 + \\ln 0.9] = -\\frac14[-0.223 - 0.357 - 0.511 - 0.105] = 0.299$."},
+    {"id": "3.1-04", "type": "mc", "section": "3.1", "q": "In gradient descent, weights are updated in the direction of:",
+     "options": ["The gradient of the cost", "The negative gradient of the cost", "Random noise", "The largest feature"], "answer": 1,
+     "explain": "The derivative gives the direction of increase; stepping against it (scaled by the learning rate) lowers the cost."},
+    {"id": "3.1-05", "type": "multi", "section": "3.1", "q": "Which are hyperparameters tuned on the development set?",
+     "options": ["Learning rate", "Batch size", "Number of epochs", "The learned weights"], "answer": [0, 1, 2],
+     "explain": "Weights are learned from training data; the others are set before training."},
+    {"id": "3.1-06", "type": "fill", "section": "3.1", "q": "One full pass over all training examples is called an ____.", "answer": ["epoch"],
+     "explain": "Stochastic (mini-batch) gradient descent takes many steps per epoch, each on a random batch."},
+    {"id": "3.1-07", "type": "calc", "section": "3.1", "q": "Logits $z = (2, 1, 0)$. What probability does softmax give the first class? (3 decimals)", "answer": 0.665, "tol": 0.002,
+     "explain": "$e^2/(e^2+e^1+e^0) = 7.389/(7.389+2.718+1) = 0.665$."},
+    {"id": "3.1-08", "type": "mc", "section": "3.1", "q": "For multi-label classification with sigmoid outputs, a common decision rule is:",
+     "options": ["Return the single argmax class", "Return every class with probability > 0.5", "Return the two highest classes", "Return classes whose softmax sums to 1"], "answer": 1,
+     "explain": "Each label is an independent yes/no decision."},
+    {"id": "3.1-09", "type": "tf", "section": "3.1", "q": "Naive Bayes assumes the features are independent of each other given the class label.", "answer": true,
+     "explain": "This lets $P(x|y)$ factor into $\\prod_\\alpha P(x_\\alpha|y)$. Multinomial NB models word counts."},
+    {"id": "3.1-10", "type": "mc", "section": "3.1", "q": "An SVM chooses the separating hyperplane that:",
+     "options": ["Passes through the most points", "Maximizes the margin to the closest points (support vectors)", "Minimizes the number of features", "Uses a step function"], "answer": 1,
+     "explain": "The perceptron fits a step function; the SVM maximizes the margin."},
+    {"id": "3.1-11", "type": "short", "section": "3.1", "q": "What is the kernel trick and what is its main limitation?",
+     "model": "It computes the dot product of points in a higher-dimensional feature space directly from the original vectors (e.g. $K(a,b) = (a^Tb)^3$), so an SVM can separate non-linearly separable data without explicitly projecting it. Kernel methods scale poorly to large datasets.",
+     "keywords": ["dot product in higher-dimensional space", "no explicit projection", "poor scaling"], "explain": "Common kernels: polynomial, sigmoid, Gaussian (RBF)."}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "4.7", "title": "MRC and Seq2Seq Use Cases", "module": 4, "module_title": "Sequence Processing",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 4.7 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "4.7-01", "type": "mc", "section": "4.7", "q": "Why can reading comprehension be more flexible than sequence labeling for extracting product attribute values?",
+     "options": ["It needs no training data", "Each attribute becomes a question, so new attributes need no fixed label set", "It is always faster", "It produces BIO tags"], "answer": 1,
+     "explain": "Sequence labeling works with a fixed set of attribute labels; MRC scales to new attributes by asking new questions."},
+    {"id": "4.7-02", "type": "tf", "section": "4.7", "q": "Question answering over tables must reason about row and column header hierarchies, not just cell text.", "answer": true,
+     "explain": "A value's meaning depends on its headers (e.g. year column, asset row)."},
+    {"id": "4.7-03", "type": "mc", "section": "4.7", "q": "Technical-support QA datasets are small and costly. A standard remedy is:",
+     "options": ["Use accuracy instead of F1", "Transfer learning from models trained on larger general QA data", "Remove the questions", "Use only BLEU"], "answer": 1,
+     "explain": "Pretrain or train on general MRC data, then adapt to the technical domain."},
+    {"id": "4.7-04", "type": "fill", "section": "4.7", "q": "Converting a natural-language question into a database query is called text-to-____.", "answer": ["SQL"],
+     "explain": "A seq2seq problem where the database schema must be given to the model, e.g. concatenated to the input."},
+    {"id": "4.7-05", "type": "short", "section": "4.7", "q": "Seq2seq customer-care response generators may hallucinate. What does that mean, and name one mitigation from the use cases.",
+     "model": "The model produces fluent but incorrect content (e.g. wrong instructions). Mitigation: ground generation in retrieved history - retrieve similar past responses/conversations and use them to guide the output - or constrain outputs by previous user interactions.",
+     "keywords": ["fluent but incorrect", "retrieve history / grounding", "constrain output"], "explain": "Hallucination is worse when there are few fine-tuning examples."},
+    {"id": "4.7-06", "type": "mc", "section": "4.7", "q": "Translating terse pilot notices (NOTAMs) into a formal structured language is an example of:",
+     "options": ["Sequence labeling", "Sequence-to-sequence translation into a structured target language", "Clustering", "Topic classification"], "answer": 1,
+     "explain": "The target is a structured representation rather than another natural language."},
+    {"id": "4.7-07", "type": "tf", "section": "4.7", "q": "In the sales-call summarization pipeline, the transcript is segmented, each segment is summarized, and a model selects the most relevant sentences for the agent to curate.", "answer": true,
+     "explain": "Speech recognition -> segmentation -> per-segment summaries -> relevance filter -> human curation."}
+  ]
+}

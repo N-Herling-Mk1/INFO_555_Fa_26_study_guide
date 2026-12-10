@@ -1,0 +1,32 @@
+{
+  "id": "4.5", "title": "Reading Comprehension and QA", "module": 4, "module_title": "Sequence Processing",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 4.5 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "4.5-01", "type": "mc", "section": "4.5", "q": "Extractive reading comprehension answers a question by:",
+     "options": ["Generating free text", "Selecting a span of the given context", "Classifying the question topic", "Translating the context"], "answer": 1,
+     "explain": "A generic system predicts start and end token indices with two softmaxes over context tokens."},
+    {"id": "4.5-02", "type": "tf", "section": "4.5", "q": "Under exact match, predicting \"red brick house\" when the truth is \"the red brick house\" scores 0.", "answer": true,
+     "explain": "Exact match requires identical strings; token-level F1 gives partial credit."},
+    {"id": "4.5-03", "type": "calc", "section": "4.5", "q": "Truth: \"the red brick house\". Prediction: \"red brick house on the hill\". Compute token-level F1 (3 decimals).", "answer": 0.8, "tol": 0.002,
+     "explain": "Shared tokens: the, red, brick, house = 4. $P = 4/6$, $R = 4/4 = 1$, $F1 = 2 \\cdot 0.667 \\cdot 1/(1.667) = 0.8$."},
+    {"id": "4.5-04", "type": "mc", "section": "4.5", "q": "In the attention step of a reader, the question vector q is compared with each context token vector $v_n$ (e.g. by dot product). The output is:",
+     "options": ["The single most relevant $v_n$", "A weighted average of all $v_n$, weights from a softmax over the relevance scores", "The sum of q and all $v_n$", "A one-hot vector"], "answer": 1,
+     "explain": "Softmax turns scores into weights in [0,1] summing to 1; the output is close to the most relevant vectors."},
+    {"id": "4.5-05", "type": "fill", "section": "4.5", "q": "A fill-in-the-blank reading task, e.g. predicting a masked @entity in a news story, is called a ____ test.", "answer": ["cloze"],
+     "explain": "Cloze tasks can be scored with plain accuracy."},
+    {"id": "4.5-06", "type": "mc", "section": "4.5", "q": "Open-domain QA differs from reading comprehension because:",
+     "options": ["There is no question", "The context is a large document collection, so relevant passages must be retrieved first", "Answers are always yes/no", "It cannot use neural models"], "answer": 1,
+     "explain": "Architecture: retriever -> machine reader (MRC)."},
+    {"id": "4.5-07", "type": "multi", "section": "4.5", "q": "Valid ways to get the final answer from several retrieved passages:",
+     "options": ["Concatenate the passages and run MRC once", "Run MRC on each passage and return the highest-probability span", "Combine MRC span scores with retriever similarity scores", "Always return the first passage"], "answer": [0, 1, 2],
+     "explain": "All three are described; the last option ignores the reader."},
+    {"id": "4.5-08", "type": "short", "section": "4.5", "q": "How is training data built for a neural (dense) passage retriever?",
+     "model": "For each question, take a positive passage (provided by the dataset, or the highest-scoring passage that contains the answer span) and N negative passages (e.g. high-scoring passages without the answer, or other questions' positives); train the question and passage encoders so positives score higher than negatives.",
+     "keywords": ["positive passage contains answer", "negative passages", "train encoders to score positive higher"], "explain": "Similarity is a dot product or cosine between the two encodings."},
+    {"id": "4.5-09", "type": "tf", "section": "4.5", "q": "TF-IDF vectors with dot-product or cosine similarity are a typical baseline for passage retrieval.", "answer": true,
+     "explain": "Documents are split into passages, each turned into a vector, and the top N are returned for the question vector."},
+    {"id": "4.5-10", "type": "mc", "section": "4.5", "q": "\"In what year was the studio that produced film X founded?\" needs:",
+     "options": ["Single-hop QA", "Multi-hop QA: find the studio first, then its founding year", "Sentiment analysis", "A cloze test"], "answer": 1,
+     "explain": "Solved by iterative retrieval (reformulate the query after the first hop) or by decomposing into single-hop questions."}
+  ]
+}

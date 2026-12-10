@@ -1,0 +1,31 @@
+{
+  "id": "1.2", "title": "Annotation", "module": 1, "module_title": "Textual Data",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 1.2 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "1.2-01", "type": "mc", "section": "1.2", "q": "What is the first step of the annotation cycle?",
+     "options": ["Recruit annotators", "Model the task and write annotation guidelines", "Compute Cohen's kappa", "Adjudicate disagreements"], "answer": 1,
+     "explain": "You first define the phenomenon and write guidelines; then recruit/train annotators, annotate, evaluate agreement and revise."},
+    {"id": "1.2-02", "type": "tf", "section": "1.2", "q": "Having more than one annotator label the same text lets you measure whether the annotation task is well defined.", "answer": true,
+     "explain": "Agreement between independent annotators is evidence that the guidelines are clear; low agreement suggests the task or guidelines need work."},
+    {"id": "1.2-03", "type": "fill", "section": "1.2", "q": "The person who merges annotations and resolves inconsistencies between annotators is the ____.", "answer": ["adjudicator"],
+     "explain": "Adjudication produces the final 'gold' labels from multiple annotations."},
+    {"id": "1.2-04", "type": "calc", "section": "1.2", "q": "Two annotators label 100 reviews as positive or negative. Both say positive on 40, both say negative on 45, A positive / B negative on 10, A negative / B positive on 5. Compute Cohen's kappa (2 decimals).", "answer": 0.7, "tol": 0.005,
+     "explain": "$p_o = (40+45)/100 = 0.85$. A positive = 50, B positive = 45, so $p_e = 0.50\\cdot0.45 + 0.50\\cdot0.55 = 0.50$. $\\kappa = (p_o - p_e)/(1 - p_e) = (0.85-0.50)/0.50 = 0.70$."},
+    {"id": "1.2-05", "type": "mc", "section": "1.2", "q": "On the usual interpretation scale, a kappa of 0.70 means:",
+     "options": ["Slight agreement", "Fair agreement", "Moderate agreement", "Substantial agreement"], "answer": 3,
+     "explain": "0.61-0.80 is 'substantial'; 0.41-0.60 moderate, 0.21-0.40 fair, 0.01-0.20 slight, above 0.80 almost perfect."},
+    {"id": "1.2-06", "type": "tf", "section": "1.2", "q": "Cohen's kappa corrects observed agreement for the agreement expected by chance.", "answer": true,
+     "explain": "$\\kappa = (p_o - p_e)/(1-p_e)$: it measures how far agreement exceeds chance, relative to the maximum possible improvement over chance."},
+    {"id": "1.2-07", "type": "fill", "section": "1.2", "q": "The extension of Cohen's kappa to more than two annotators is ____'s kappa.", "answer": ["Fleiss", "Fleiss's", "Fleiss'"],
+     "explain": "Fleiss's kappa handles any number of raters."},
+    {"id": "1.2-08", "type": "mc", "section": "1.2", "q": "For token-level annotation such as NER, computing kappa over all tokens with an 'O' label for unannotated tokens tends to:",
+     "options": ["Underestimate agreement", "Inflate agreement, because 'O' tokens dominate", "Be exactly right", "Be impossible to compute"], "answer": 1,
+     "explain": "Most tokens are 'O' and both annotators agree on them trivially, which pushes kappa up."},
+    {"id": "1.2-09", "type": "short", "section": "1.2", "q": "Why is pairwise F1 often preferred for span annotations, and what is its weakness?",
+     "model": "It compares the annotated spans of one annotator against the other (treating one as reference), so it ignores the mass of unannotated tokens that distorts kappa. Its weakness is that it does not correct for agreement by chance.",
+     "keywords": ["spans", "ignores un-annotated tokens", "no chance correction"], "explain": "Pairwise F1 = $2N_{12}/(N_1+N_2)$ over spans."},
+    {"id": "1.2-10", "type": "multi", "section": "1.2", "q": "Which affect how many annotators a project should use?",
+     "options": ["Task complexity", "Required expertise", "Budget", "The font of the guidelines"], "answer": [0, 1, 2],
+     "explain": "Harder tasks and more expertise usually mean more careful (and costlier) annotation and adjudication."}
+  ]
+}

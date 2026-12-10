@@ -1,0 +1,160 @@
+{
+ "id": "hf_ch2",
+ "title": "HF course ch. 2: Using Transformers",
+ "module": 5,
+ "module_title": "Large Language Models",
+ "group": "External practice - Hugging Face course quizzes (Apache-2.0, not INFO 555 material)",
+ "origin": "external",
+ "license": "Apache-2.0",
+ "source": "EXTERNAL - Hugging Face course quiz, chapter 2 (github.com/huggingface/course). Not INFO 555 material.",
+ "questions": [
+  {
+   "id": "hf2-01",
+   "section": "HF ch2",
+   "q": "What is the order of the language modeling pipeline?",
+   "options": [
+    "First, the model, which handles text and returns raw predictions. The tokenizer then makes sense of these predictions and converts them back to text when needed.",
+    "First, the tokenizer, which handles text and returns IDs. The model handles these IDs and outputs a prediction, which can be some text.",
+    "The tokenizer handles text and returns IDs. The model handles these IDs and outputs a prediction. The tokenizer can then be used once again to convert these predictions back to some text."
+   ],
+   "type": "mc",
+   "answer": 2,
+   "explain": "The tokenizer can be used for both tokenizing and de-tokenizing."
+  },
+  {
+   "id": "hf2-02",
+   "section": "HF ch2",
+   "q": "How many dimensions does the tensor output by the base Transformer model have, and what are they?",
+   "options": [
+    "2: The sequence length and the batch size",
+    "2: The sequence length and the hidden size",
+    "3: The sequence length, the batch size, and the hidden size"
+   ],
+   "type": "mc",
+   "answer": 2,
+   "explain": "Nicely done!"
+  },
+  {
+   "id": "hf2-03",
+   "section": "HF ch2",
+   "q": "Which of the following is an example of subword tokenization?",
+   "options": [
+    "WordPiece",
+    "Character-based tokenization",
+    "Splitting on whitespace and punctuation",
+    "BPE",
+    "Unigram",
+    "None of the above"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    3,
+    4
+   ],
+   "explain": "Yes, that's one example of subword tokenization! Yes, that's one example of subword tokenization! Yes, that's one example of subword tokenization!"
+  },
+  {
+   "id": "hf2-04",
+   "section": "HF ch2",
+   "q": "What is a model head?",
+   "options": [
+    "A component of the base Transformer network that redirects tensors to their correct layers",
+    "Also known as the self-attention mechanism, it adapts the representation of a token according to the other tokens of the sequence",
+    "An additional component, usually made up of one or a few layers, to convert the transformer predictions to a task-specific output"
+   ],
+   "type": "mc",
+   "answer": 2,
+   "explain": "That's right. Adaptation heads, also known simply as heads, come up in different forms: language modeling heads, question answering heads, sequence classification heads..."
+  },
+  {
+   "id": "hf2-05",
+   "section": "HF ch2",
+   "q": "What is an AutoModel?",
+   "options": [
+    "A model that automatically trains on your data",
+    "An object that returns the correct architecture based on the checkpoint",
+    "A model that automatically detects the language used for its inputs to load the correct weights"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Exactly: the AutoModel only needs to know the checkpoint from which to initialize to return the correct architecture."
+  },
+  {
+   "id": "hf2-06",
+   "section": "HF ch2",
+   "q": "What are the techniques to be aware of when batching sequences of different lengths together?",
+   "options": [
+    "Truncating",
+    "Returning tensors",
+    "Padding",
+    "Attention masking"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "explain": "Yes, truncation is a correct way of evening out sequences so that they fit in a rectangular shape. Is it the only one, though? Yes, padding is a correct way of evening out sequences so that they fit in a rectangular shape. Is it the only one, though? Absolutely! Attention masks are of prime importance when handling sequences of different lengths. That's not the only technique to be aware of, however."
+  },
+  {
+   "id": "hf2-07",
+   "section": "HF ch2",
+   "q": "What is the point of applying a SoftMax function to the logits output by a sequence classification model?",
+   "options": [
+    "It softens the logits so that they're more reliable.",
+    "It applies a lower and upper bound so that they're understandable.",
+    "The total sum of the output is then 1, resulting in a possible probabilistic interpretation."
+   ],
+   "type": "multi",
+   "answer": [
+    1,
+    2
+   ],
+   "explain": "The resulting values are bound between 0 and 1. That's not the only reason we use a SoftMax function, though. Correct! That's not the only reason we use a SoftMax function, though."
+  },
+  {
+   "id": "hf2-08",
+   "section": "HF ch2",
+   "q": "What method is most of the tokenizer API centered around?",
+   "options": [
+    "encode, as it can encode text into IDs and IDs into predictions",
+    "Calling the tokenizer object directly.",
+    "pad",
+    "tokenize"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Exactly! The __call__ method of the tokenizer is a very powerful method which can handle pretty much anything. It is also the method used to retrieve predictions from a model."
+  },
+  {
+   "id": "hf2-09",
+   "section": "HF ch2",
+   "q": "What does the `result` variable contain in this code sample?",
+   "options": [
+    "A list of strings, each string being a token",
+    "A list of IDs",
+    "A string containing all of the tokens"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "Absolutely! Convert this to IDs, and send them to a model!",
+   "code": "from transformers import AutoTokenizer\n\ntokenizer = AutoTokenizer.from_pretrained(\"bert-base-cased\")\nresult = tokenizer.tokenize(\"Hello!\")"
+  },
+  {
+   "id": "hf2-10",
+   "section": "HF ch2",
+   "q": "Is there something wrong with the following code?",
+   "options": [
+    "No, it seems correct.",
+    "The tokenizer and model should always be from the same checkpoint.",
+    "It's good practice to pad and truncate with the tokenizer as every input is a batch."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Right!",
+   "code": "from transformers import AutoTokenizer, AutoModel\n\ntokenizer = AutoTokenizer.from_pretrained(\"bert-base-cased\")\nmodel = AutoModel.from_pretrained(\"gpt2\")\n\nencoded = tokenizer(\"Hey!\", return_tensors=\"pt\")\nresult = model(**encoded)"
+  }
+ ]
+}

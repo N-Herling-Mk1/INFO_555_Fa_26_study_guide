@@ -1,0 +1,127 @@
+{
+ "id": "hf_ch10",
+ "title": "HF course ch. 10: Curate high-quality datasets",
+ "module": 5,
+ "module_title": "Large Language Models",
+ "group": "External practice - Hugging Face course quizzes (Apache-2.0, not INFO 555 material)",
+ "origin": "external",
+ "license": "Apache-2.0",
+ "source": "EXTERNAL - Hugging Face course quiz, chapter 10 (github.com/huggingface/course). Not INFO 555 material.",
+ "questions": [
+  {
+   "id": "hf10-01",
+   "section": "HF ch10",
+   "q": "What can you use Argilla for?",
+   "options": [
+    "Turn unstructured data into structured data for NLP tasks",
+    "Scrap a public website to build a dataset",
+    "Improve the quality of an existing dataset",
+    "Adapt an existing dataset to your own use case",
+    "Train your model",
+    "Generate synthetic datasets"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "explain": "You can use Argilla to add annotations to a dataset and use it for NLP tasks. You can use previous annotations as suggestions and correct them to improve the quality of a dataset. You can use different question types in Argilla to adapt an existing dataset to your own use case."
+  },
+  {
+   "id": "hf10-02",
+   "section": "HF ch10",
+   "q": "Argilla ONLY works in the Hugging Face Spaces and with Hugging Face Datasets.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "You can also deploy Argilla locally using Docker and you can use the Python SDK to upload any type of data, including Hugging Face Datasets."
+  },
+  {
+   "id": "hf10-03",
+   "section": "HF ch10",
+   "q": "You need a Hugging Face token to connect the Python SDK to your Argilla server.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "You don't need a token if you are using a public Argilla Space or a local deployment with Docker."
+  },
+  {
+   "id": "hf10-04",
+   "section": "HF ch10",
+   "q": "What are **fields** in Argilla? How many fields can you use?",
+   "options": [
+    "Fields show the data that we are annotating. All this information needs to be collected in a single field.",
+    "Fields show the data that we are annotating. All this information can be spread across multiple fields.",
+    "Fields contain the metadata of the records. You can use as many as you need."
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "Yes, you can have multiple fields and also fields of different types (text, chat, image...) depending on the type of data you're annotating."
+  },
+  {
+   "id": "hf10-05",
+   "section": "HF ch10",
+   "q": "What's the best type of question for a token classification task?",
+   "options": [
+    "A SpanQuestion",
+    "A LabelQuestion",
+    "A TextQuestion",
+    "None of the above"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "SpanQuestions let you highlight bits of text and apply a label to them. This is the best type for a token classification task."
+  },
+  {
+   "id": "hf10-06",
+   "section": "HF ch10",
+   "q": "What is the purpose of the \"Save as draft\" button?",
+   "options": [
+    "Submit your responses",
+    "Save your responses without submitting them",
+    "Discard a record"
+   ],
+   "type": "mc",
+   "answer": 1,
+   "explain": "This is a valid method of loading a Hugging Face model from the Hub"
+  },
+  {
+   "id": "hf10-07",
+   "section": "HF ch10",
+   "q": "Argilla does not offer suggested labels automatically, you need to provide that data yourself.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "type": "mc",
+   "answer": 0,
+   "explain": "You can add suggestions to your records (or update them) at any point of the project."
+  },
+  {
+   "id": "hf10-08",
+   "section": "HF ch10",
+   "q": "Select all the necessary steps to export an Argilla dataset in full to the Hub:",
+   "options": [
+    "You need to be connected to your Argilla server: client= rg.Argilla(api_url='...', api_key='...')",
+    "Import the dataset from the hub: dataset = rg.Dataset.from_hub(repo_id='argilla/ag_news_annotated')",
+    "Load the dataset: dataset = client.datasets(name='my_dataset')",
+    "Convert the Argilla dataset into a Datasets dataset: dataset = dataset.to_datasets()",
+    "Use the to_hub method to export the dataset: dataset.to_hub(repo_id='my_username/dataset_name')"
+   ],
+   "type": "multi",
+   "answer": [
+    0,
+    2,
+    4
+   ],
+   "explain": "Yes, to interact with your server you'll need to instantiate it first. Yes, you'll need this for further operations This will push the dataset to the indicated repo id, and create a new repo if it doesn't exist."
+  }
+ ]
+}

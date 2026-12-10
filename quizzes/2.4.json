@@ -1,0 +1,30 @@
+{
+  "id": "2.4", "title": "Semantic Textual Similarity", "module": 2, "module_title": "Text Representation",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 2.4 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "2.4-01", "type": "tf", "section": "2.4", "q": "Counting overlapping words is a reliable measure of semantic similarity between two sentences.", "answer": false,
+     "explain": "Paraphrases may share no words and unrelated sentences may share many; comparing vector representations works better."},
+    {"id": "2.4-02", "type": "calc", "section": "2.4", "q": "Compute the cosine similarity of $a = (1,2,2)$ and $b = (2,0,1)$ (3 decimals).", "answer": 0.596, "tol": 0.002,
+     "explain": "$a \\cdot b = 2+0+2 = 4$, $\\|a\\| = 3$, $\\|b\\| = \\sqrt5 = 2.236$, so $\\cos\\theta = 4/(3 \\times 2.236) = 0.596$."},
+    {"id": "2.4-03", "type": "calc", "section": "2.4", "q": "Compute the Euclidean distance between $a = (1,2,2)$ and $b = (2,0,1)$ (3 decimals).", "answer": 2.449, "tol": 0.002,
+     "explain": "$\\sqrt{(1-2)^2 + (2-0)^2 + (2-1)^2} = \\sqrt{6} = 2.449$."},
+    {"id": "2.4-04", "type": "mc", "section": "2.4", "q": "Which measure ignores vector magnitude?",
+     "options": ["Euclidean distance", "Dot product", "Cosine similarity", "Word Mover's Distance"], "answer": 2,
+     "explain": "Cosine depends only on the angle. Euclidean distance and dot product both change with vector length."},
+    {"id": "2.4-05", "type": "mc", "section": "2.4", "q": "If all vector components are non-negative (e.g. TF-IDF), cosine similarity ranges from:",
+     "options": ["-1 to 1", "0 to 1", "0 to infinity", "-infinity to infinity"], "answer": 1,
+     "explain": "With no negative components the angle is at most 90 degrees."},
+    {"id": "2.4-06", "type": "fill", "section": "2.4", "q": "Euclidean similarity is commonly defined as 1 / (1 + Euclidean ____).", "answer": ["distance"],
+     "explain": "This maps distance 0 to similarity 1 and large distances toward 0. The same trick turns Word Mover's Distance into a similarity."},
+    {"id": "2.4-07", "type": "short", "section": "2.4", "q": "Describe how the simplified Word Mover's Distance between two texts is computed.",
+     "model": "For each word in one text, find the closest word (smallest Euclidean distance between embeddings) in the other text, and add up these minimum distances. 0 means the texts contain the same words.",
+     "keywords": ["pair each word with nearest word", "embedding distance", "sum"], "explain": "WMD captures meaning through embeddings even when the texts share no words."},
+    {"id": "2.4-08", "type": "mc", "section": "2.4", "q": "STS systems are usually evaluated against human 0-5 similarity scores with:",
+     "options": ["Accuracy", "Pearson correlation", "BLEU", "Cohen's kappa"], "answer": 1,
+     "explain": "Predictions are continuous, so their linear correlation with gold scores is measured."},
+    {"id": "2.4-09", "type": "calc", "section": "2.4", "q": "Gold scores $x = (1,2,3,4)$, predictions $y = (2,1,4,5)$. Compute Pearson's $r$ (3 decimals).", "answer": 0.849, "tol": 0.002,
+     "explain": "$\\bar x = 2.5$, $\\bar y = 3$. Deviations: x: -1.5,-0.5,0.5,1.5; y: -1,-2,1,2. $\\sum dx\\,dy = 1.5+1+0.5+3 = 6$, $\\sum dx^2 = 5$, $\\sum dy^2 = 10$. $r = 6/\\sqrt{50} = 0.849$."},
+    {"id": "2.4-10", "type": "tf", "section": "2.4", "q": "A Pearson correlation of -1 means the predictions are useless.", "answer": false,
+     "explain": "-1 is a perfect negative linear relationship; 0 means no linear relationship."}
+  ]
+}

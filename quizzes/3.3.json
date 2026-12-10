@@ -1,0 +1,26 @@
+{
+  "id": "3.3", "title": "Evaluation Metrics", "module": 3, "module_title": "Text Classification",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 3.3 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "3.3-01", "type": "calc", "section": "3.3", "q": "TP = 40, FP = 10, FN = 20, TN = 30. Compute accuracy.", "answer": 0.7, "tol": 0.001,
+     "explain": "$(40+30)/100 = 0.70$."},
+    {"id": "3.3-02", "type": "calc", "section": "3.3", "q": "Same counts (TP 40, FP 10, FN 20, TN 30). Compute precision.", "answer": 0.8, "tol": 0.001,
+     "explain": "$TP/(TP+FP) = 40/50 = 0.80$."},
+    {"id": "3.3-03", "type": "calc", "section": "3.3", "q": "Same counts. Compute F1 (3 decimals).", "answer": 0.727, "tol": 0.002,
+     "explain": "Recall $= 40/60 = 0.667$. $F1 = 2 \\cdot 0.8 \\cdot 0.667/(0.8+0.667) = 0.727$."},
+    {"id": "3.3-04", "type": "mc", "section": "3.3", "q": "Recall answers which question?",
+     "options": ["Of all predictions, how many are correct?", "Of the predicted positives, how many are correct?", "Of all true positive cases, how many did the model find?", "How many negatives were found?"], "answer": 2,
+     "explain": "Recall = TP/(TP+FN). Precision = TP/(TP+FP)."},
+    {"id": "3.3-05", "type": "tf", "section": "3.3", "q": "Accuracy is a good metric when one class is very rare and it is the class we care about.", "answer": false,
+     "explain": "A model predicting only the majority class gets high accuracy; precision/recall/F1 focus on the positive class."},
+    {"id": "3.3-06", "type": "calc", "section": "3.3", "q": "Three classes: A has TP 8, FP 2; B has TP 1, FP 4; C has TP 1, FP 1. Compute macro-averaged precision.", "answer": 0.5, "tol": 0.001,
+     "explain": "Per-class precision: 0.8, 0.2, 0.5; mean $= 0.5$."},
+    {"id": "3.3-07", "type": "calc", "section": "3.3", "q": "Same three classes. Compute micro-averaged precision (3 decimals).", "answer": 0.588, "tol": 0.002,
+     "explain": "$\\sum TP / \\sum(TP+FP) = 10/17 = 0.588$. Micro is dominated by large classes; macro weights all classes equally."},
+    {"id": "3.3-08", "type": "mc", "section": "3.3", "q": "With unbalanced classes, which average treats a small class as importantly as a large one?",
+     "options": ["Micro-average", "Macro-average", "Accuracy", "Neither"], "answer": 1,
+     "explain": "Macro averages per-class scores, so each class counts equally."},
+    {"id": "3.3-09", "type": "fill", "section": "3.3", "q": "F1 is the harmonic ____ of precision and recall.", "answer": ["mean", "average"],
+     "explain": "$F1 = 2PR/(P+R)$; it is low if either P or R is low."}
+  ]
+}

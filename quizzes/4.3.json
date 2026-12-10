@@ -1,0 +1,32 @@
+{
+  "id": "4.3", "title": "Other Token-Level Tasks", "module": 4, "module_title": "Sequence Processing",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 4.3 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "4.3-01", "type": "mc", "section": "4.3", "q": "Entity linking maps a mention in text to:",
+     "options": ["A POS tag", "A record in a knowledge base (e.g. a Wikipedia page)", "A sentiment label", "A token id"], "answer": 1,
+     "explain": "Linking gives access to structured information about the entity."},
+    {"id": "4.3-02", "type": "multi", "section": "4.3", "q": "Why is entity linking hard?",
+     "options": ["The mention's surface form may differ from the record name", "Different entities can share a name", "The knowledge base has no records", "Mentions are always single tokens"], "answer": [0, 1],
+     "explain": "Variation (\"U.S.\" vs \"United States\") and ambiguity (two people named Brenda Mallory)."},
+    {"id": "4.3-03", "type": "mc", "section": "4.3", "q": "Which step comes first in the general entity-linking pipeline?",
+     "options": ["Candidate ranking", "Mention detection (NER)", "Candidate encoding", "Computing Recall@k"], "answer": 1,
+     "explain": "Detect mentions -> generate candidates -> encode mention in context -> encode candidates -> rank."},
+    {"id": "4.3-04", "type": "tf", "section": "4.3", "q": "Candidate generation can combine surface-string similarity with alias lists such as disambiguation pages.", "answer": true,
+     "explain": "N-gram or character similarity plus KB aliases, then filtering by similarity."},
+    {"id": "4.3-05", "type": "calc", "section": "4.3", "q": "For 20 mentions, the correct entity is ranked in the top 3 for 15 of them. What is Recall@3?", "answer": 0.75, "tol": 0.001,
+     "explain": "$15/20 = 0.75$."},
+    {"id": "4.3-06", "type": "fill", "section": "4.3", "q": "Converting a place name in text into map coordinates is called toponym resolution, geoparsing or ____.", "answer": ["geocoding"],
+     "explain": "Records come from gazetteers such as GeoNames."},
+    {"id": "4.3-07", "type": "mc", "section": "4.3", "q": "In the pairwise approach to relation extraction, each entity pair is:",
+     "options": ["Ignored unless adjacent", "Marked with special tags in the sentence and classified as a relation type or 'none'", "Labeled with BIO tags", "Clustered"], "answer": 1,
+     "explain": "This turns relation extraction into text classification."},
+    {"id": "4.3-08", "type": "tf", "section": "4.3", "q": "Accuracy is the preferred metric for relation extraction because most candidate pairs have no relation.", "answer": false,
+     "explain": "Because 'none' dominates, accuracy is misleading; micro precision/recall/F1 over the real relations are used."},
+    {"id": "4.3-09", "type": "short", "section": "4.3", "q": "What does the table-filling approach to relation extraction predict?",
+     "model": "A table over all token pairs (i, j): each cell gets a relation label (or none) from a classifier over the pair's combined representation, and the diagonal can hold entity tags, so entities and relations are predicted jointly.",
+     "keywords": ["token-pair table", "relation per cell", "diagonal entity tags / joint"], "explain": "Pair features come from concatenated embeddings or an encoder such as an RNN."},
+    {"id": "4.3-10", "type": "mc", "section": "4.3", "q": "Why must temporal-relation evaluation consider transitive closure?",
+     "options": ["Times are numeric", "If A before B and B before C, then A before C is implied even if not annotated", "Events have no order", "It is required by BIO"], "answer": 1,
+     "explain": "Equivalent annotations can differ in which relations are explicit."}
+  ]
+}

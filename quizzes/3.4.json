@@ -1,0 +1,27 @@
+{
+  "id": "3.4", "title": "Text Classification Use Cases", "module": 3, "module_title": "Text Classification",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 3.4 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "3.4-01", "type": "mc", "section": "3.4", "q": "Hate speech can be split into non-hate / directed / generalized. Besides one 3-way classifier, which alternative design works?",
+     "options": ["One regression model", "Two binary classifiers: hate vs non-hate, then directed vs generalized", "A tokenizer", "A language model only"], "answer": 1,
+     "explain": "The same label space can be handled as one multi-class task or a cascade of binary tasks."},
+    {"id": "3.4-02", "type": "multi", "section": "3.4", "q": "Which stages of an automated fact-checking pipeline are text classification?",
+     "options": ["Deciding whether a claim is check-worthy", "Producing the verdict (true / mostly true / mostly false / false) from claim + evidence", "Retrieving evidence documents", "Rendering the web page"], "answer": [0, 1],
+     "explain": "Claim selection is binary; the verdict is binary or multi-class. Evidence retrieval is a search step whose results become features."},
+    {"id": "3.4-03", "type": "tf", "section": "3.4", "q": "Large label spaces (e.g. product categories) can be handled hierarchically, with a model per level working on a smaller label set.", "answer": true,
+     "explain": "E.g. beverage -> tea -> oolong tea."},
+    {"id": "3.4-04", "type": "mc", "section": "3.4", "q": "Matching two product listings from different vendors as the same product is best framed as:",
+     "options": ["Single-text topic classification", "Text matching: classify or score a pair of texts", "Language modeling", "Sentence segmentation"], "answer": 1,
+     "explain": "Either compute a similarity score or feed both titles to a classifier that predicts same / not same."},
+    {"id": "3.4-05", "type": "short", "section": "3.4", "q": "Why does a learned classifier beat a word blocklist for flagging inappropriate user profiles?",
+     "model": "Blocklists are manual and do not scale, ignore context (the same word can be fine or inappropriate), and keep growing and become hard to maintain; a classifier learns from labeled examples and uses context.",
+     "keywords": ["scalability", "context", "maintainability", "learns from examples"], "explain": "Any two of the three blocklist limitations."},
+    {"id": "3.4-06", "type": "mc", "section": "3.4", "q": "Short e-commerce queries such as \"nike shos size 9\" are hard to classify mainly because they:",
+     "options": ["Are too long", "Are short, lack normal sentence structure and contain misspellings", "Contain only numbers", "Are always multi-label"], "answer": 1,
+     "explain": "Extra similarity features from user logs or co-views help."},
+    {"id": "3.4-07", "type": "tf", "section": "3.4", "q": "A dataset for political-bias detection can itself be biased, so it has to be built carefully.", "answer": true,
+     "explain": "Label sources and article selection can encode bias that the model then learns."},
+    {"id": "3.4-08", "type": "fill", "section": "3.4", "q": "Every text classification system follows the pattern: text -> feature ____ -> classifier -> label.", "answer": ["extraction"],
+     "explain": "The classifier can be logistic regression, SVM, random forest or a neural network."}
+  ]
+}

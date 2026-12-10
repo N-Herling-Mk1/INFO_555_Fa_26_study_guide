@@ -1,0 +1,19 @@
+{
+  "id": "3.0", "title": "Text Classification Overview", "module": 3, "module_title": "Text Classification",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the module 3 overview topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "3.0-01", "type": "mc", "section": "3.0", "q": "Assigning a research abstract to one or more of {biology, physics, computer science} is:",
+     "options": ["Binary classification", "Multi-class classification", "Multi-label classification", "Regression"], "answer": 2,
+     "explain": "Multi-label: an input can receive several labels at once (e.g. computer science AND biology). Multi-class predicts exactly one of more than two labels."},
+    {"id": "3.0-02", "type": "mc", "section": "3.0", "q": "Spam vs. ham detection is an example of:",
+     "options": ["Binary classification", "Multi-label classification", "Sequence labeling", "Text generation"], "answer": 0,
+     "explain": "Two classes, typically one class and its negation."},
+    {"id": "3.0-03", "type": "fill", "section": "3.0", "q": "Predicting whether a hypothesis is entailed by, contradicts, or is neutral to a premise is called natural language ____.", "answer": ["inference"],
+     "explain": "NLI / textual entailment is a text-matching classification task over two inputs."},
+    {"id": "3.0-04", "type": "tf", "section": "3.0", "q": "In text matching, one simple way to build the model input is to combine the vectors of the two texts by concatenation, averaging or summing.", "answer": true,
+     "explain": "Each text gets its own vector representation; the pair is then merged into one input."},
+    {"id": "3.0-05", "type": "short", "section": "3.0", "q": "How can multiple-choice question answering be framed as binary text classification?",
+     "model": "Pair the question with each candidate answer and classify every (question, answer) pair as correct/incorrect (True/False); choose the candidate with the highest probability of True.",
+     "keywords": ["question-answer pairs", "True/False per pair", "pick highest"], "explain": "This turns a selection task into a text-matching classifier."}
+  ]
+}

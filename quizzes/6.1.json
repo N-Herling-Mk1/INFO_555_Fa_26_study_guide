@@ -1,0 +1,24 @@
+{
+  "id": "6.1", "title": "Task Unification and Prompting", "module": 6, "module_title": "Paradigm Shift",
+  "origin": "synthetic", "source": "SYNTHETIC - practice questions written for the 6.1 lecture topics", "license": "CC BY 4.0",
+  "questions": [
+    {"id": "6.1-01", "type": "tf", "section": "6.1", "q": "Task unification means reformulating different NLP tasks (classification, labeling, matching) into one framework such as seq2seq.", "answer": true,
+     "explain": "One unified model needs less task-specific design; inputs and outputs must be reformatted."},
+    {"id": "6.1-02", "type": "mc", "section": "6.1", "q": "To solve NER as reading comprehension, you:",
+     "options": ["Ask one natural-language question per entity type over the text as context", "Translate the text", "Use BLEU", "Ask a single yes/no question"], "answer": 0,
+     "explain": "E.g. \"Find locations in the text...\" returns all location spans; repeat per type."},
+    {"id": "6.1-03", "type": "mc", "section": "6.1", "q": "In T5-style text-to-text sentiment classification, the target output is:",
+     "options": ["A 0/1 label", "A word such as \"positive\"", "A span index", "A probability vector"], "answer": 1,
+     "explain": "A task prefix (e.g. \"sentiment:\") tells the model which task to perform; the label is generated as text."},
+    {"id": "6.1-04", "type": "fill", "section": "6.1", "q": "In prompting, the mapping from a label to the word(s) the LM should predict (e.g. Positive -> \"good\") is called the ____.", "answer": ["verbalizer"],
+     "explain": "A template is a string with a slot [X] for the input and a slot [Z] for the answer."},
+    {"id": "6.1-05", "type": "short", "section": "6.1", "q": "With template \"[X] It was [Z]\" and verbalizer {positive: good, negative: bad}, how does a pre-trained LM classify \"Best pizza ever.\" without fine-tuning?",
+     "model": "Fill the template to get \"Best pizza ever. It was [Z]\", let the LM score each verbalizer word at [Z], and return the label whose word has the highest probability: P(good|...) > P(bad|...) so the answer is positive.",
+     "keywords": ["fill template", "compare verbalizer word probabilities", "argmax label"], "explain": "For generation tasks like translation, the generated [Z] text itself is the answer."},
+    {"id": "6.1-06", "type": "mc", "section": "6.1", "q": "Giving the model a task description and a few solved examples inside the prompt, with no weight updates, is:",
+     "options": ["Fine-tuning", "Few-shot in-context learning", "Distillation", "RLHF"], "answer": 1,
+     "explain": "Zero-shot: description only; one-shot: one example; few-shot: several."},
+    {"id": "6.1-07", "type": "tf", "section": "6.1", "q": "T5 is a decoder-only model like GPT.", "answer": false,
+     "explain": "Like BART, T5 uses both an encoder and a decoder, and it can be fine-tuned on many tasks jointly."}
+  ]
+}
