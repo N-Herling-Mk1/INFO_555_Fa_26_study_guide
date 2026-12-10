@@ -7,6 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Exo+2:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/icon/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
 </head>
 <body>
 <nav class="topnav"><a class="brand" href="index.html">ANLP // Practice</a><a href="index.html">Quizzes</a><a href="grades.html">Grades</a></nav>
@@ -22,7 +25,7 @@
     <div class="body">
       <div class="calc">
         <div><label for="inPts">Final · points</label><input id="inPts" type="number" min="0" max="150" step="0.5" inputmode="decimal"></div>
-        <div><label for="inPct">Final · percent</label><input id="inPct" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div>
+        <div><label for="inPct">Final · percent · locked</label><input id="inPct" type="text" readonly tabindex="-1" aria-readonly="true" placeholder="–" title="Computed from final points"></div>
         <div class="readout"><div class="v red" id="outCourse">–</div><div class="l">course grade</div></div>
         <div class="readout"><div class="v" id="outLetter">–</div><div class="l">letter</div></div>
       </div>
