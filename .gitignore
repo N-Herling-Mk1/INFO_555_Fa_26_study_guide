@@ -3,10 +3,12 @@
 *.ipynb
 *.pptx
 *.png
+!assets/icon/*.png
 *.zip
 *grades*.txt
 *grades*.csv
 my_*
+!assets/my_grades.js
 private/
 __pycache__/
 .DS_Store
