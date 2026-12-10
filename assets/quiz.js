@@ -15,13 +15,14 @@
 
   const set = B.sets.find((s) => s.id === params.get("set"));
   if (!set) {
-    root.innerHTML = `<section class="slide"><header><h2>Quiz not found</h2></header><div class="body"><a href="index.html">Back to all quizzes</a></div></section>`;
+    root.innerHTML = `<section class="panel"><header><h2>Quiz not found</h2></header><div class="body"><a href="index.html">Back to all quizzes</a></div></section>`;
     return;
   }
   const syn = (set.origin || "synthetic") === "synthetic";
   document.title = `${set.id} ${set.title} - Applied NLP practice`;
-  document.getElementById("qtitle").textContent = (syn ? set.id + " " : "") + set.title;
-  document.getElementById("qsub").innerHTML = `${set.questions.length} questions &middot; ${esc(set.source)}`;
+  document.getElementById("qkick").textContent = syn ? `Module ${set.module} · ${set.module_title || ""} · § ${set.id}` : `${set.license} · external practice`;
+  document.getElementById("qtitle").textContent = set.title;
+  document.getElementById("qsub").textContent = `${set.questions.length} questions · ${set.source}`;
 
   const tf = set.questions.filter((q) => q.type === "tf");
   const mc = set.questions.filter((q) => q.type === "mc" || q.type === "multi");
@@ -62,9 +63,9 @@
   function part(title, qs, note) {
     if (!qs.length) return "";
     partNo += 1;
-    return `<section class="slide"><header><h2>Part ${partNo} – ${title}</h2><span class="meta">${qs.length} question${qs.length > 1 ? "s" : ""}</span></header>` +
+    return `<section class="panel"><header><h2>Part ${partNo} – ${title}</h2><span class="meta">${qs.length} Q</span></header>` +
       `<div class="body">${note ? `<p class="note">${note}</p>` : ""}${qs.map(qBlock).join("")}</div>` +
-      `<footer><span>${esc(set.module_title || "")}</span><span>${esc(set.id)}${syn ? " · SYNTHETIC" : " · " + esc(set.license)}</span></footer></section>`;
+      `</section>`;
   }
 
   const objective = tf.length + mc.length;
@@ -72,12 +73,12 @@
     part("True / False", tf, "") +
     part("Multiple choice", mc, "") +
     part("Short answer", sa, "Answer in your head or on paper, then reveal the answer to compare.") +
-    `<section class="slide"><header><h2>Score</h2><span class="meta" id="best"></span></header><div class="body">` +
+    `<section class="panel"><header><h2>Score</h2><span class="meta" id="best"></span></header><div class="body">` +
     `<div class="controls">` +
     (objective ? `<button class="btn red" id="check">Check answers</button>` : "") +
     (sa.length ? `<button class="btn ghost" id="revealAll">Reveal all short answers</button>` : "") +
     `<button class="btn ghost" id="reset">Reset</button><a class="btn ghost" href="index.html">All quizzes</a></div>` +
-    `<div id="score"></div></div><footer><span>Applied NLP practice (unofficial)</span><span>Scores stay in this browser</span></footer></section>`;
+    `<div id="score"></div></div></section>`;
 
   const all = [...tf, ...mc, ...sa];
   const items = [...root.querySelectorAll(".qitem")];

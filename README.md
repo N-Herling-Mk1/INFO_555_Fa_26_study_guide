@@ -1,6 +1,6 @@
 # Applied NLP practice
 
-Practice quizzes and a grade calculator for a graduate Applied NLP course. The pages are styled after the lecture slides.
+Practice quizzes and a grade calculator for a graduate Applied NLP course, in a TRON Ares light theme.
 
 **Unofficial.** This repository is not affiliated with, reviewed by or endorsed by the University of Arizona or the course instructor. It contains **no course material**: no slides, notebooks, assignments, or instructor quiz or exam questions. Every course-module question here was written independently for practice from the lecture topics, and is labeled **SYNTHETIC** in the data and on screen.
 
@@ -10,7 +10,7 @@ Practice quizzes and a grade calculator for a graduate Applied NLP course. The p
 |---|---|
 | `index.html` | Every quiz as a clickable tile, grouped by module |
 | `quiz.html?set=2.1` | One quiz on one page, in three parts: true/false, multiple choice, short answer. **Check answers** grades parts 1-2 with explanations; each short answer has a **Reveal answer** button |
-| `grades.html` | Grade calculator (separate page): paste your D2L grades table (or type scores) and see the course total for any final-exam score, and the final score needed for each letter |
+| `grades.html` | Grade page (separate): grades earned so far, a final-score calculator, and a table of course grade for final scores 0-100% in 5% steps |
 
 Your answers, best scores and grades are stored only in your browser (`localStorage`). Nothing is uploaded.
 
@@ -72,12 +72,12 @@ python tools/build_bundle.py
 
 Optional on any question: `code` (shown as a code block), `explain`, `section`. `$...$` is LaTeX.
 
-## Grade calculator notes
+## Grade page
 
-- Weights: programming 53%, assignment quizzes 12%, lecture quizzes 20%, final exam 15%.
-- Each category's percentage is earned / possible over graded items only, as D2L shows it.
-- Letter cutoffs default to 90/80/70/60. Check them against your syllabus and edit them on the page.
-- The calculator is a planning aid. Your official grade is what the instructor posts.
+- Grades come from `assets/my_grades.js` (item scores, weights, letter cutoffs). Edit that file to change them.
+- `my_grades.js` is in `.gitignore`, so personal grades are not published by default. Delete the `my_*` line from `.gitignore` if you want them on the public site.
+- Weights: programming 53%, assignment quizzes 12%, lecture quizzes 20%, final exam 15%. Each category is earned / possible over graded items, as D2L shows it.
+- Letter cutoffs default to 90/80/70/60. Check them against the syllabus.
 
 ## License
 

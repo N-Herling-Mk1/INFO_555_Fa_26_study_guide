@@ -3,30 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applied NLP practice quizzes</title>
+<title>Applied NLP // Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Exo+2:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<nav class="topnav"><a class="brand" href="index.html">Applied NLP practice</a><a href="index.html">Quizzes</a><a href="grades.html">Grade calculator</a></nav>
-<div class="title-slide">
-  <h1>Applied NLP</h1>
+<nav class="topnav"><a class="brand" href="index.html">ANLP // Practice</a><a href="index.html">Quizzes</a><a href="grades.html">Grades</a></nav>
+<div class="hero">
+  <div class="kicker">INFO 555 · ISTA 455 · Fall 2026 · unofficial</div>
+  <h1>Applied <span class="accent">NLP</span><br>Practice</h1>
   <div class="bar"></div>
-  <div class="sub">Practice quizzes, one per lecture section &middot; <a href="grades.html" style="color:#fff">grade calculator</a><br>
-  Unofficial study material &middot; questions are written for practice and labeled SYNTHETIC</div>
+  <div class="sub" id="totals"></div>
 </div>
-<main class="deck">
-  <section class="slide">
-    <header><h2>How to use this</h2><span class="meta" id="totals"></span></header>
+<main class="wrap">
+  <section class="panel">
+    <header><h2>How it works</h2><span class="meta">scores stay in this browser</span></header>
     <div class="body">
       <ul class="bullets">
-        <li>Each tile is one quiz for one lecture section. Click it to open the quiz.</li>
-        <li>Every quiz has three parts: true/false, multiple choice, and short answer.</li>
-        <li>Press <b>Check answers</b> to grade the true/false and multiple-choice parts, with explanations.</li>
-        <li>Short answers have a <b>Reveal answer</b> button: think of your answer first, then compare.</li>
-        <li><a href="grades.html">Grade calculator</a> (separate page): what you need on the final for each letter grade.</li>
+        <li>One quiz per lecture section. Click a tile to open it.</li>
+        <li>Each quiz has three parts: true / false, multiple choice, short answer.</li>
+        <li><b>Check answers</b> grades the true / false and multiple-choice parts and shows the explanations.</li>
+        <li>Short answers have a <b>Reveal answer</b> button. Answer first, then compare.</li>
+        <li>Questions are written for practice (marked SYNTHETIC); none are course quiz questions.</li>
       </ul>
     </div>
-    <footer><span>Applied NLP practice (unofficial)</span><span>Best scores are kept in this browser only</span></footer>
   </section>
   <div id="modules"></div>
 </main>
@@ -35,22 +36,27 @@
 (function () {
   const B = window.QUIZ_BUNDLE || { sets: [] };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const groups = {};
-  B.sets.forEach((s) => { const k = s.group || ("Module " + s.module + " – " + (s.module_title || "")); (groups[k] = groups[k] || []).push(s); });
-  let n = 0, html = "";
-  Object.keys(groups).forEach((g) => {
-    const sets = groups[g];
-    html += `<h3 class="module-title">${esc(g)}</h3><div class="grid">`;
-    sets.forEach((s) => {
-      n += s.questions.length;
+  const groups = [];
+  B.sets.forEach((s) => {
+    const key = s.group || ("Module " + s.module);
+    let g = groups.find((x) => x.key === key);
+    if (!g) groups.push(g = { key, num: s.group ? "EXT" : String(s.module).padStart(2, "0"), title: s.group || s.module_title || "", sets: [] });
+    g.sets.push(s);
+  });
+  let n = 0, syn = 0, html = "";
+  groups.forEach((g) => {
+    html += `<h3 class="module-title"><span class="num">${esc(g.num)}</span> ${esc(g.title)}</h3><div class="grid">`;
+    g.sets.forEach((s) => {
+      n += s.questions.length; if (s.origin === "synthetic") syn += 1;
       let best = null; try { best = localStorage.getItem("anlp_best_" + s.id); } catch (e) {}
-      html += `<a class="tile" href="quiz.html?set=${encodeURIComponent(s.id)}">${best ? `<span class="done">best ${best}%</span>` : ""}` +
-        `<div class="sec">${esc(s.id)}</div><div class="name">${esc(s.title)}</div><div class="count">${s.questions.length} questions${s.origin === "synthetic" ? "" : " · " + esc(s.license)}</div></a>`;
+      html += `<a class="tile" href="quiz.html?set=${encodeURIComponent(s.id)}">${best ? `<span class="done">BEST ${best}%</span>` : ""}` +
+        `<div class="sec">${s.origin === "synthetic" ? "§ " + esc(s.id) : esc(s.license)}</div><div class="name">${esc(s.title)}</div>` +
+        `<div class="count">${s.questions.length} QUESTIONS</div></a>`;
     });
     html += `</div>`;
   });
   document.getElementById("modules").innerHTML = html;
-  document.getElementById("totals").textContent = `${B.sets.length} quizzes · ${n} questions`;
+  document.getElementById("totals").textContent = `${syn} section quizzes · ${B.sets.length - syn} extra · ${n} questions`;
 })();
 </script>
 </body>

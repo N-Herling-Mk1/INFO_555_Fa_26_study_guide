@@ -3,47 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grade calculator - Applied NLP practice</title>
+<title>Grades // Applied NLP Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Exo+2:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<nav class="topnav"><a class="brand" href="index.html">Applied NLP practice</a><a href="index.html">Quizzes</a><a href="grades.html">Grade calculator</a></nav>
-<div class="title-slide">
-  <h1>Final score &rarr; course grade</h1>
+<nav class="topnav"><a class="brand" href="index.html">ANLP // Practice</a><a href="index.html">Quizzes</a><a href="grades.html">Grades</a></nav>
+<div class="hero small">
+  <div class="kicker" id="gkick"></div>
+  <h1>Grade <span class="accent">//</span> Final</h1>
   <div class="bar"></div>
-  <div class="sub">Graduate weights from the syllabus: programming 53% &middot; assignment quizzes 12% &middot; lecture quizzes 20% &middot; final exam 15%<br>
-  Your scores stay in this browser. Nothing is uploaded.</div>
+  <div class="sub" id="gsub"></div>
 </div>
-<main class="deck">
-  <section class="slide">
-    <header><h2>Where you stand</h2><span class="meta">move the slider to try final scores</span></header>
+<main class="wrap">
+  <section class="panel">
+    <header><h2>Calculate</h2><span class="meta">enter your final exam score</span></header>
     <div class="body">
-      <div class="kpi">
-        <div><div class="v" id="kBank">-</div><div class="l" id="kBankL"></div></div>
-        <div><div class="v" id="kFinal">-</div><div class="l" id="kFinalL"></div></div>
-        <div class="red"><div class="v" id="kCourse">-</div><div class="l">course total</div></div>
-        <div class="red"><div class="v" id="kLetter">-</div><div class="l">letter grade</div></div>
+      <div class="calc">
+        <div><label for="inPts">Final · points</label><input id="inPts" type="number" min="0" max="150" step="0.5" inputmode="decimal"></div>
+        <div><label for="inPct">Final · percent</label><input id="inPct" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div>
+        <div class="readout"><div class="v red" id="outCourse">–</div><div class="l">course grade</div></div>
+        <div class="readout"><div class="v" id="outLetter">–</div><div class="l">letter</div></div>
       </div>
-      <label class="note">Final exam points (0-150)</label>
-      <input type="range" id="finalSlider" min="0" max="150" step="1" value="120">
-      <table class="grades" style="margin-top:1rem"><tr><th>To finish with</th><th class="num">you need on the final</th></tr><tbody id="need"></tbody></table>
-      <p class="note">Letter cutoffs (edit to match the syllabus):
-        A &ge; <input id="cutA" type="number" style="width:4rem"> &nbsp; B &ge; <input id="cutB" type="number" style="width:4rem"> &nbsp;
-        C &ge; <input id="cutC" type="number" style="width:4rem"> &nbsp; D &ge; <input id="cutD" type="number" style="width:4rem"></p>
     </div>
-    <footer><span>Category % = earned / possible of graded items (as D2L computes it)</span><span></span></footer>
   </section>
-  <section class="slide">
-    <header><h2>Paste your D2L grades</h2><span class="meta">optional</span></header>
+
+  <section class="panel">
+    <header><h2>Final score → course grade</h2><span class="meta">steps of 5%</span></header>
     <div class="body">
-      <p>Open <b>Grades</b> in D2L, select the whole table, copy, and paste it here. Item names and "x / y" lines are read; everything else is ignored.</p>
-      <textarea id="pasteBox" class="answer" placeholder="Programming 1: Text Pre-processing&#10;70 / 70&#10;..."></textarea>
-      <div class="controls"><button class="btn red" id="paste">Read scores</button><button class="btn ghost" id="clear">Clear stored scores</button><span id="pasteMsg" class="note"></span></div>
+      <table class="data"><thead><tr><th>Final %</th><th class="num">Final points</th><th class="num">Course grade</th><th class="num">Letter</th></tr></thead>
+        <tbody id="steps"></tbody></table>
+      <p class="note" id="stepsNote"></p>
     </div>
-    <footer><span>Unofficial calculator - the D2L gradebook is the record</span><span></span></footer>
   </section>
-  <div id="cats"></div>
+
+  <section class="panel">
+    <header><h2>Earned so far</h2><span class="meta" id="banked"></span></header>
+    <div class="body">
+      <table class="data"><thead><tr><th>Category</th><th class="num">Weight</th><th class="num">Earned</th><th class="num">Category %</th><th class="num">Course points</th></tr></thead>
+        <tbody id="cats"></tbody></table>
+      <div class="cols3" id="items"></div>
+    </div>
+  </section>
 </main>
+<script src="assets/my_grades.js"></script>
 <script src="assets/grades.js"></script>
 </body>
 </html>
