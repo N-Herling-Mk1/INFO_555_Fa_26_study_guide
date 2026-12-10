@@ -71,8 +71,13 @@
   }
   pts.addEventListener("input", () => {
     const v = parseFloat(pts.value);
-    pct.value = isNaN(v) ? "" : f2(100 * Math.min(F.points, Math.max(0, v)) / F.points) + "%";
+    pct.value = isNaN(v) ? "" : f2(100 * v / F.points);
     show(isNaN(v) ? null : 100 * v / F.points);
   });
-  // percent box is read-only: it only mirrors the points entered
+  pct.addEventListener("input", () => {
+    const v = parseFloat(pct.value);
+    pts.value = isNaN(v) ? "" : f2(F.points * v / 100);
+    show(isNaN(v) ? null : v);
+  });
+  $("inWt").value = `${F.weight}%`;   // fixed weight of the final, from my_grades.js
 })();
